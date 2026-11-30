@@ -387,3 +387,4 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@Anushagarg25](https://github.com/Anushagarg25) on 2026-11-28 (commit [`c8d0768`](https://github.com/castorini/anserini/commit/c8d0768c663cf013708c14a41bd617e27ee20f4a))
 + Results reproduced by [@prayaagm](https://github.com/prayaagm) on 2026-11-28 (commit [`6778bb7`](https://github.com/castorini/anserini/commit/6778bb7fe36a406be2173e6d1c12cadabc32651a))
 + Results reproduced by [@Ashish200528](https://github.com/Ashish200528) on 2026-11-29 (commit [`8854e27`](https://github.com/castorini/anserini/commit/8854e27caad0651d06352381832921b06c0016bb))
++ Results reproduced by [@EithanY-Coder](https://github.com/EithanY-Coder) on 2026-11-29 (commit [`95c5c3c`](https://github.com/castorini/anserini/commit/95c5c3c4869645fb3f5c152d0b1004367b814b2b))
