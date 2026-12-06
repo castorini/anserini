@@ -30,6 +30,7 @@ import org.apache.lucene.index.IndexWriter;
 import org.apache.lucene.index.IndexWriterConfig;
 import org.apache.lucene.store.Directory;
 import org.apache.lucene.store.FSDirectory;
+import org.apache.lucene.util.quantization.QuantizedByteVectorValues.ScalarEncoding;
 import org.kohsuke.args4j.CmdLineException;
 import org.kohsuke.args4j.CmdLineParser;
 import org.kohsuke.args4j.Option;
@@ -56,11 +57,24 @@ public final class IndexHnswDenseVectors extends AbstractIndexer {
 
     @Option(name = "-quantize.sqv", usage = "Quantize vectors using ScalarQuantizedVectors.")
     public boolean quantizeSQV = false;
+
+    @Option(name = "-quantize.bits", metaVar = "[num]", usage = "Bits per dimension for -quantize.sqv: 1, 2, 4, 7, or 8 (default: 8).")
+    public Integer quantizeBits = null;
   }
 
   @SuppressWarnings("unchecked")
   public IndexHnswDenseVectors(Args args) throws Exception {
     super(args);
+
+    if (args.quantizeBits != null && !args.quantizeSQV) {
+      throw new IllegalArgumentException("-quantize.bits requires -quantize.sqv.");
+    }
+    if (args.quantizeBits != null && args.quantizeBits != 1 && args.quantizeBits != 2
+        && args.quantizeBits != 4 && args.quantizeBits != 7 && args.quantizeBits != 8) {
+      throw new IllegalArgumentException("-quantize.bits must be one of 1, 2, 4, 7, or 8.");
+    }
+    final ScalarEncoding encoding = args.quantizeBits == null
+        ? ScalarEncoding.UNSIGNED_BYTE : ScalarEncoding.fromNumBits(args.quantizeBits);
 
     try {
       super.generatorClass = (Class<LuceneDocumentGenerator<? extends SourceDocument>>)
@@ -78,7 +92,7 @@ public final class IndexHnswDenseVectors extends AbstractIndexer {
             new Lucene104Codec() {
               @Override
               public KnnVectorsFormat getKnnVectorsFormatForField(String field) {
-                return new DelegatingKnnVectorsFormat(new Lucene104HnswScalarQuantizedVectorsFormat(args.M, args.efC), 4096);
+                return new DelegatingKnnVectorsFormat(new Lucene104HnswScalarQuantizedVectorsFormat(encoding, args.M, args.efC), 4096);
               }
             });
       } else {
@@ -101,6 +115,9 @@ public final class IndexHnswDenseVectors extends AbstractIndexer {
     LOG.info(" + M: " + args.M);
     LOG.info(" + efC: " + args.efC);
     LOG.info(" + ScalarQuantizedVectors? " + args.quantizeSQV);
+    if (args.quantizeSQV) {
+      LOG.info(" + Scalar quantization encoding: " + encoding);
+    }
   }
 
   public static void main(String[] args) throws Exception {
