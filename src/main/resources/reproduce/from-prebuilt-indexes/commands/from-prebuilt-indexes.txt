@@ -6,3 +6,4 @@ io.anserini.reproduce.ReproduceFromPrebuiltIndexes --config msmarco-v2-passage
 io.anserini.reproduce.ReproduceFromPrebuiltIndexes --config msmarco-v2-doc
 io.anserini.reproduce.ReproduceFromPrebuiltIndexes --config msmarco-v2.1-doc
 io.anserini.reproduce.ReproduceFromPrebuiltIndexes --config msmarco-v2.1-doc-segmented
+io.anserini.reproduce.ReproduceFromPrebuiltIndexes --config reteco
