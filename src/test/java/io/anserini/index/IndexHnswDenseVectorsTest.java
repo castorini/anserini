@@ -199,6 +199,39 @@ public class IndexHnswDenseVectorsTest extends StdOutStdErrRedirectableLuceneTes
   }
 
   @Test
+  public void testSnowflakeParquetQuantized() throws Exception {
+    String indexPath = newIndexPath("target/lucene-test-index.hnsw.");
+    String[] indexArgs = new String[] {
+        "-collection", "ParquetDenseVectorCollection",
+        "-input", "src/test/resources/sample_docs/parquet/snowflake-msmarco-arctic-embed/",
+        "-index", indexPath,
+        "-threads", "1",
+        "-docidField", "doc_id", "-vectorField", "embedding", "-normalizeVectors",
+        "-quantize.sqv", "-quantize.bits", "4"
+    };
+
+    IndexHnswDenseVectors.main(indexArgs);
+
+    try (IndexReader reader = IndexReaderUtils.getReader(indexPath)) {
+      assertEquals(3, reader.numDocs());
+      for (var leaf : reader.leaves()) {
+        var vectors = leaf.reader().getFloatVectorValues(Constants.VECTOR);
+        assertEquals(1024, vectors.dimension());
+        var iterator = vectors.iterator();
+        while (iterator.nextDoc() != org.apache.lucene.search.DocIdSetIterator.NO_MORE_DOCS) {
+          float[] vector = vectors.vectorValue(iterator.index());
+          double sumSquares = 0;
+          for (float value : vector) {
+            sumSquares += value * value;
+          }
+          assertEquals(1.0, Math.sqrt(sumSquares), 0.00001);
+          assertFalse(leaf.reader().storedFields().document(iterator.docID()).get(Constants.ID).isEmpty());
+        }
+      }
+    }
+  }
+
+  @Test
   public void testParquetDouble() throws Exception {
     String indexPath = newIndexPath("target/lucene-test-index.hnsw.");
     String[] indexArgs = new String[] {

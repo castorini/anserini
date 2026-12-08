@@ -36,6 +36,7 @@ import org.kohsuke.args4j.CmdLineParser;
 import org.kohsuke.args4j.Option;
 import org.kohsuke.args4j.ParserProperties;
 
+import io.anserini.collection.ParquetDenseVectorCollection;
 import io.anserini.collection.SourceDocument;
 import io.anserini.index.codecs.DelegatingKnnVectorsFormat;
 import io.anserini.index.generator.DenseVectorDocumentGenerator;
@@ -60,6 +61,15 @@ public final class IndexHnswDenseVectors extends AbstractIndexer {
 
     @Option(name = "-quantize.bits", metaVar = "[num]", usage = "Bits per dimension for -quantize.sqv: 1, 2, 4, 7, or 8 (default: 8).")
     public Integer quantizeBits = null;
+
+    @Option(name = "-docidField", metaVar = "[name]", usage = "Name of the document ID field in Parquet files.")
+    public String docidField = "docid";
+
+    @Option(name = "-vectorField", metaVar = "[name]", usage = "Name of the vector field in Parquet files.")
+    public String vectorField = "vector";
+
+    @Option(name = "-normalizeVectors", usage = "Normalize vectors to unit length.")
+    public boolean normalizeVectors = false;
   }
 
   @SuppressWarnings("unchecked")
@@ -81,6 +91,10 @@ public final class IndexHnswDenseVectors extends AbstractIndexer {
           Class.forName("io.anserini.index.generator." + args.generatorClass);
     } catch (Exception e) {
       throw new IllegalArgumentException(String.format("Unable to load generator class \"%s\".", args.generatorClass));
+    }
+
+    if (collection instanceof ParquetDenseVectorCollection) {
+      ((ParquetDenseVectorCollection) collection).withDocidField(args.docidField).withVectorField(args.vectorField).withNormalizeVectors(args.normalizeVectors);
     }
 
     try {
@@ -112,6 +126,9 @@ public final class IndexHnswDenseVectors extends AbstractIndexer {
 
     LOG.info("IndexHnswDenseVectors settings:");
     LOG.info(" + Generator: " + args.generatorClass);
+    LOG.info(" + Document ID field: " + args.docidField);
+    LOG.info(" + Vector field: " + args.vectorField);
+    LOG.info(" + Normalize vectors: " + args.normalizeVectors);
     LOG.info(" + M: " + args.M);
     LOG.info(" + efC: " + args.efC);
     LOG.info(" + ScalarQuantizedVectors? " + args.quantizeSQV);
