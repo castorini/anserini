@@ -22,8 +22,29 @@ To build with the CUDA-enabled ONNX Runtime on Linux x64 or Windows x64:
 mvn clean package -Donnxruntime.artifactId=onnxruntime_gpu
 ```
 
-Install the CUDA and cuDNN versions compatible with ONNX Runtime 1.17.0; see the
+ONNX Runtime is pinned to 1.32.0. Its Linux x64 Java GPU package links against CUDA 13
+libraries, including `libcublasLt.so.13`, `libcublas.so.13`, `libcudart.so.13`, and `libcurand.so.10`.
+Install the compatible NVIDIA libraries and make their directories visible through `LD_LIBRARY_PATH`; see the
 [ONNX Runtime CUDA requirements](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements).
+Libraries installed in a Python environment are not automatically visible to Java.
+For example, when the active Python environment provides NVIDIA packages:
+
+```bash
+ort_libs=$(python - <<'PY'
+import site
+from pathlib import Path
+
+print(":".join(sorted({str(p.parent) for root in site.getsitepackages()
+                       for p in (Path(root) / "nvidia").rglob("*.so*")})))
+PY
+)
+
+LD_LIBRARY_PATH="$ort_libs${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+  mvn -Donnxruntime.artifactId=onnxruntime_gpu \
+      -Dtest=ArcticEmbedLEncoderInferenceTest test
+```
+
+Check the log for `ONNX encoder initialized with CUDA device 0`; a passing test alone can also indicate CPU fallback.
 The GPU runtime replaces the CPU runtime dependency; do not include both artifacts on the classpath.
 This accelerates model inference for query encoding; Lucene retrieval still runs on CPU.
 Fallback applies during session initialization, not to failures during an encoding call.
