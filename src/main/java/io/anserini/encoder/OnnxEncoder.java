@@ -21,6 +21,7 @@ import ai.djl.modality.nlp.bert.BertFullTokenizer;
 import ai.onnxruntime.OrtEnvironment;
 import ai.onnxruntime.OrtException;
 import ai.onnxruntime.OrtSession;
+import ai.onnxruntime.providers.OrtCUDAProviderOptions;
 import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -88,10 +89,13 @@ public abstract class OnnxEncoder<T> implements AutoCloseable {
 
   /** Prefer CUDA device 0, falling back to a fresh CPU session if CUDA initialization fails. */
   static OrtSession createSession(OrtEnvironment environment, String modelPath) throws OrtException {
-    try (OrtSession.SessionOptions options = new OrtSession.SessionOptions()) {
-      options.addCUDA(0);
+    try (OrtSession.SessionOptions options = new OrtSession.SessionOptions();
+         OrtCUDAProviderOptions cudaOptions = new OrtCUDAProviderOptions(0)) {
+      // Keep float32 inference close to CPU results rather than using reduced-precision TF32 math.
+      cudaOptions.add("use_tf32", "0");
+      options.addCUDA(cudaOptions);
       OrtSession session = environment.createSession(modelPath, options);
-      LOG.info("ONNX encoder initialized with CUDA device 0: {}", modelPath);
+      LOG.info("ONNX encoder initialized with CUDA device 0 (TF32 disabled): {}", modelPath);
       return session;
     } catch (OrtException | UnsatisfiedLinkError e) {
       LOG.info("CUDA initialization failed; falling back to CPU: {}", e.getMessage());
