@@ -60,6 +60,7 @@ public final class IndexHnswDenseVectors extends AbstractIndexer {
     public boolean quantizeSQV = false;
 
     @Option(name = "-quantize.bits", metaVar = "[num]", usage = "Bits per dimension for -quantize.sqv: 1, 2, 4, 7, or 8 (default: 8).")
+    // Null distinguishes omission (default: 8) from explicit use, which requires -quantize.sqv.
     public Integer quantizeBits = null;
 
     @Option(name = "-docidField", metaVar = "[name]", usage = "Name of the document ID field in Parquet files.")
