@@ -42,7 +42,7 @@ models:
   - name: arctic-embed-l-flat-onnx
     display: ArcticEmbedL
     type: flat
-    params: -topics rag25.test -topicReader JsonString -topicField title -encoder ArcticEmbedLEncoder
+    params: -topicField title -encoder ArcticEmbedLEncoder
     results:
       nDCG@30:
         - 0.2275
