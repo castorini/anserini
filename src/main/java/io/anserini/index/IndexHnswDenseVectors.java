@@ -68,7 +68,7 @@ public final class IndexHnswDenseVectors extends AbstractIndexer {
     @Option(name = "-vectorField", metaVar = "[name]", usage = "Name of the vector field in Parquet files.")
     public String vectorField = "vector";
 
-    @Option(name = "-normalizeVectors", usage = "Normalize vectors to unit length.")
+    @Option(name = "-normalizeVectors", usage = "Normalize vectors to unit length in Parquet files.")
     public boolean normalizeVectors = false;
   }
 
