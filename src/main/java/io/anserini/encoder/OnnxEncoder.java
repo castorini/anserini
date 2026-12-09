@@ -83,7 +83,23 @@ public abstract class OnnxEncoder<T> implements AutoCloseable {
     }
 
     this.environment = OrtEnvironment.getEnvironment();
-    this.session = environment.createSession(getModelPath().toString(), new OrtSession.SessionOptions());
+    this.session = createSession(environment, getModelPath().toString());
+  }
+
+  /** Prefer CUDA device 0, falling back to a fresh CPU session if CUDA initialization fails. */
+  static OrtSession createSession(OrtEnvironment environment, String modelPath) throws OrtException {
+    try (OrtSession.SessionOptions options = new OrtSession.SessionOptions()) {
+      options.addCUDA(0);
+      OrtSession session = environment.createSession(modelPath, options);
+      LOG.info("ONNX encoder initialized with CUDA device 0: {}", modelPath);
+      return session;
+    } catch (OrtException | UnsatisfiedLinkError e) {
+      LOG.info("CUDA initialization failed; falling back to CPU: {}", e.getMessage());
+    }
+
+    try (OrtSession.SessionOptions options = new OrtSession.SessionOptions()) {
+      return environment.createSession(modelPath, options);
+    }
   }
 
   public OnnxEncoder(@NotNull String modelName, @NotNull String modelUrl, @NotNull String vocabName, @NotNull String vocabUrl) 

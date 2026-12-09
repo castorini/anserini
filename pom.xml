@@ -26,6 +26,8 @@
   </developers>
 
   <properties>
+    <!-- Use -Donnxruntime.artifactId=onnxruntime_gpu for CUDA-enabled builds. -->
+    <onnxruntime.artifactId>onnxruntime</onnxruntime.artifactId>
     <lucene.version>10.5.0</lucene.version>
     <jackson.version>2.22.1</jackson.version>
     <java.version>21</java.version>
@@ -439,7 +441,7 @@
     </dependency>
     <dependency>
       <groupId>com.microsoft.onnxruntime</groupId>
-      <artifactId>onnxruntime</artifactId>
+      <artifactId>${onnxruntime.artifactId}</artifactId>
       <version>1.17.0</version>
     </dependency>
     <dependency>

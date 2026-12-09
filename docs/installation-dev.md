@@ -10,6 +10,24 @@ mvn clean package
 
 With that, you should be ready to go.
 
+## GPU Query Encoding
+
+ONNX encoders, including `ArcticEmbedLEncoder`, first attempt to initialize CUDA device 0.
+If CUDA registration or session creation fails, they log the reason and create a CPU session.
+The default build includes the CPU runtime and therefore falls back to CPU.
+
+To build with the CUDA-enabled ONNX Runtime on Linux x64 or Windows x64:
+
+```bash
+mvn clean package -Donnxruntime.artifactId=onnxruntime_gpu
+```
+
+Install the CUDA and cuDNN versions compatible with ONNX Runtime 1.17.0; see the
+[ONNX Runtime CUDA requirements](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements).
+The GPU runtime replaces the CPU runtime dependency; do not include both artifacts on the classpath.
+This accelerates model inference for query encoding; Lucene retrieval still runs on CPU.
+Fallback applies during session initialization, not to failures during an encoding call.
+
 <details>
 <summary>Windows tips</summary>
 
