@@ -30,11 +30,13 @@ import org.apache.lucene.index.IndexWriter;
 import org.apache.lucene.index.IndexWriterConfig;
 import org.apache.lucene.store.Directory;
 import org.apache.lucene.store.FSDirectory;
+import org.apache.lucene.util.quantization.QuantizedByteVectorValues.ScalarEncoding;
 import org.kohsuke.args4j.CmdLineException;
 import org.kohsuke.args4j.CmdLineParser;
 import org.kohsuke.args4j.Option;
 import org.kohsuke.args4j.ParserProperties;
 
+import io.anserini.collection.ParquetDenseVectorCollection;
 import io.anserini.collection.SourceDocument;
 import io.anserini.index.codecs.DelegatingKnnVectorsFormat;
 import io.anserini.index.generator.DenseVectorDocumentGenerator;
@@ -56,17 +58,44 @@ public final class IndexHnswDenseVectors extends AbstractIndexer {
 
     @Option(name = "-quantize.sqv", usage = "Quantize vectors using ScalarQuantizedVectors.")
     public boolean quantizeSQV = false;
+
+    @Option(name = "-quantize.bits", metaVar = "[num]", usage = "Bits per dimension for -quantize.sqv: 1, 2, 4, 7, or 8 (default: 8).")
+    // Null distinguishes omission (default: 8) from explicit use, which requires -quantize.sqv.
+    public Integer quantizeBits = null;
+
+    @Option(name = "-docidField", metaVar = "[name]", usage = "Name of the document ID field in Parquet files.")
+    public String docidField = "docid";
+
+    @Option(name = "-vectorField", metaVar = "[name]", usage = "Name of the vector field in Parquet files.")
+    public String vectorField = "vector";
+
+    @Option(name = "-normalizeVectors", usage = "Normalize vectors to unit length in Parquet files.")
+    public boolean normalizeVectors = false;
   }
 
   @SuppressWarnings("unchecked")
   public IndexHnswDenseVectors(Args args) throws Exception {
     super(args);
 
+    if (args.quantizeBits != null && !args.quantizeSQV) {
+      throw new IllegalArgumentException("-quantize.bits requires -quantize.sqv.");
+    }
+    if (args.quantizeBits != null && args.quantizeBits != 1 && args.quantizeBits != 2
+        && args.quantizeBits != 4 && args.quantizeBits != 7 && args.quantizeBits != 8) {
+      throw new IllegalArgumentException("-quantize.bits must be one of 1, 2, 4, 7, or 8.");
+    }
+    final ScalarEncoding encoding = args.quantizeBits == null
+        ? ScalarEncoding.UNSIGNED_BYTE : ScalarEncoding.fromNumBits(args.quantizeBits);
+
     try {
       super.generatorClass = (Class<LuceneDocumentGenerator<? extends SourceDocument>>)
           Class.forName("io.anserini.index.generator." + args.generatorClass);
     } catch (Exception e) {
       throw new IllegalArgumentException(String.format("Unable to load generator class \"%s\".", args.generatorClass));
+    }
+
+    if (collection instanceof ParquetDenseVectorCollection) {
+      ((ParquetDenseVectorCollection) collection).withDocidField(args.docidField).withVectorField(args.vectorField).withNormalizeVectors(args.normalizeVectors);
     }
 
     try {
@@ -78,7 +107,7 @@ public final class IndexHnswDenseVectors extends AbstractIndexer {
             new Lucene104Codec() {
               @Override
               public KnnVectorsFormat getKnnVectorsFormatForField(String field) {
-                return new DelegatingKnnVectorsFormat(new Lucene104HnswScalarQuantizedVectorsFormat(args.M, args.efC), 4096);
+                return new DelegatingKnnVectorsFormat(new Lucene104HnswScalarQuantizedVectorsFormat(encoding, args.M, args.efC), 4096);
               }
             });
       } else {
@@ -98,9 +127,15 @@ public final class IndexHnswDenseVectors extends AbstractIndexer {
 
     LOG.info("IndexHnswDenseVectors settings:");
     LOG.info(" + Generator: " + args.generatorClass);
+    LOG.info(" + Document ID field: " + args.docidField);
+    LOG.info(" + Vector field: " + args.vectorField);
+    LOG.info(" + Normalize vectors: " + args.normalizeVectors);
     LOG.info(" + M: " + args.M);
     LOG.info(" + efC: " + args.efC);
     LOG.info(" + ScalarQuantizedVectors? " + args.quantizeSQV);
+    if (args.quantizeSQV) {
+      LOG.info(" + Scalar quantization encoding: " + encoding);
+    }
   }
 
   public static void main(String[] args) throws Exception {

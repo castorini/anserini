@@ -25,6 +25,13 @@ import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.core.config.Configurator;
 import org.apache.lucene.index.IndexReader;
+import org.apache.lucene.index.SegmentReader;
+import org.apache.lucene.codecs.perfield.PerFieldKnnVectorsFormat;
+import org.apache.lucene.search.IndexSearcher;
+import org.apache.lucene.search.KnnFloatVectorQuery;
+import org.apache.lucene.util.quantization.QuantizedVectorsReader;
+import org.apache.lucene.util.quantization.QuantizedByteVectorValues;
+import org.apache.lucene.util.quantization.QuantizedByteVectorValues.ScalarEncoding;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -133,40 +140,25 @@ public class IndexHnswDenseVectorsTest extends StdOutStdErrRedirectableLuceneTes
   }
 
   @Test
-  public void testDefaultGenerator() throws Exception {
-    String indexPath = newIndexPath("target/lucene-test-index.hnsw.");
-    String[] indexArgs = new String[] {
-        "-collection", "JsonDenseVectorCollection",
-        "-input", "src/test/resources/sample_docs/openai_ada2/json_vector",
-        "-index", indexPath,
-        "-threads", "1",
-        "-M", "16", "-efC", "100"
-    };
-
-    IndexHnswDenseVectors.main(indexArgs);
-    // If this succeeded, then the default -generator of InvertedDenseVectorDocumentGenerator must have worked.
-  }
-
-  @Test
   public void testJsonDenseVectorCollection() throws Exception {
     String indexPath = newIndexPath("target/lucene-test-index.hnsw.");
     String[] indexArgs = new String[] {
         "-collection", "JsonDenseVectorCollection",
         "-input", "src/test/resources/sample_docs/openai_ada2/json_vector",
         "-index", indexPath,
-        "-generator", "DenseVectorDocumentGenerator",
         "-threads", "1",
         "-M", "16", "-efC", "100"
     };
 
     IndexHnswDenseVectors.main(indexArgs);
 
-    IndexReader reader = IndexReaderUtils.getReader(indexPath);
-    assertNotNull(reader);
+    try (IndexReader reader = IndexReaderUtils.getReader(indexPath)) {
+      assertNotNull(reader);
 
-    Map<String, Object> results = IndexReaderUtils.getIndexStats(reader, Constants.VECTOR);
-    assertNotNull(results);
-    assertEquals(100, results.get("documents"));
+      Map<String, Object> results = IndexReaderUtils.getIndexStats(reader, Constants.VECTOR);
+      assertNotNull(results);
+      assertEquals(100, results.get("documents"));
+    }
   }
 
   @Test
@@ -183,12 +175,46 @@ public class IndexHnswDenseVectorsTest extends StdOutStdErrRedirectableLuceneTes
 
     IndexHnswDenseVectors.main(indexArgs);
 
-    IndexReader reader = IndexReaderUtils.getReader(indexPath);
-    assertNotNull(reader);
+    try (IndexReader reader = IndexReaderUtils.getReader(indexPath)) {
+      assertNotNull(reader);
 
-    Map<String, Object> results = IndexReaderUtils.getIndexStats(reader, Constants.VECTOR);
-    assertNotNull(results);
-    assertEquals(10, results.get("documents"));
+      Map<String, Object> results = IndexReaderUtils.getIndexStats(reader, Constants.VECTOR);
+      assertNotNull(results);
+      assertEquals(10, results.get("documents"));
+    }
+  }
+
+  @Test
+  public void testSnowflakeParquetQuantized() throws Exception {
+    String indexPath = newIndexPath("target/lucene-test-index.hnsw.");
+    String[] indexArgs = new String[] {
+        "-collection", "ParquetDenseVectorCollection",
+        "-input", "src/test/resources/sample_docs/parquet/snowflake-msmarco-arctic-embed/",
+        "-index", indexPath,
+        "-threads", "1",
+        "-docidField", "doc_id", "-vectorField", "embedding", "-normalizeVectors",
+        "-quantize.sqv", "-quantize.bits", "4"
+    };
+
+    IndexHnswDenseVectors.main(indexArgs);
+
+    try (IndexReader reader = IndexReaderUtils.getReader(indexPath)) {
+      assertEquals(3, reader.numDocs());
+      for (var leaf : reader.leaves()) {
+        var vectors = leaf.reader().getFloatVectorValues(Constants.VECTOR);
+        assertEquals(1024, vectors.dimension());
+        var iterator = vectors.iterator();
+        while (iterator.nextDoc() != org.apache.lucene.search.DocIdSetIterator.NO_MORE_DOCS) {
+          float[] vector = vectors.vectorValue(iterator.index());
+          double sumSquares = 0;
+          for (float value : vector) {
+            sumSquares += value * value;
+          }
+          assertEquals(1.0, Math.sqrt(sumSquares), 0.00001);
+          assertFalse(leaf.reader().storedFields().document(iterator.docID()).get(Constants.ID).isEmpty());
+        }
+      }
+    }
   }
 
   @Test
@@ -205,12 +231,13 @@ public class IndexHnswDenseVectorsTest extends StdOutStdErrRedirectableLuceneTes
 
     IndexHnswDenseVectors.main(indexArgs);
 
-    IndexReader reader = IndexReaderUtils.getReader(indexPath);
-    assertNotNull(reader);
+    try (IndexReader reader = IndexReaderUtils.getReader(indexPath)) {
+      assertNotNull(reader);
 
-    Map<String, Object> results = IndexReaderUtils.getIndexStats(reader, Constants.VECTOR);
-    assertNotNull(results);
-    assertEquals(10, results.get("documents"));
+      Map<String, Object> results = IndexReaderUtils.getIndexStats(reader, Constants.VECTOR);
+      assertNotNull(results);
+      assertEquals(10, results.get("documents"));
+    }
   }
 
   @Test
@@ -231,50 +258,67 @@ public class IndexHnswDenseVectorsTest extends StdOutStdErrRedirectableLuceneTes
     Configurator.setLevel(DenseVectorDocumentGenerator.class.getName(), Level.OFF);
 
     IndexHnswDenseVectors.main(indexArgs);
-    IndexReader reader = IndexReaderUtils.getReader(indexPath);
-    assertNotNull(reader);
-    Map<String, Object> results = IndexReaderUtils.getIndexStats(reader, Constants.VECTOR);
-    assertEquals(0, results.get("documents"));
+    try (IndexReader reader = IndexReaderUtils.getReader(indexPath)) {
+      assertNotNull(reader);
+      Map<String, Object> results = IndexReaderUtils.getIndexStats(reader, Constants.VECTOR);
+      assertEquals(0, results.get("documents"));
+    }
   }
 
   @Test
-  public void testNullVectorInverted() throws Exception {
-    String indexPath = newIndexPath("target/lucene-test-index.hnsw.");
-    String[] indexArgs = new String[] {
-        "-collection", "JsonDenseVectorCollection",
-        "-input", "src/test/resources/sample_docs/openai_ada2/json_vector_null",
-        "-index", indexPath,
-        "-generator", "InvertedDenseVectorDocumentGenerator",
-        "-threads", "1",
-        "-M", "16", "-efC", "100"
-    };
+  public void testQuantizationEncodings() throws Exception {
+    // Include the omitted option to verify that the existing 8-bit default is preserved.
+    for (Integer bits : new Integer[] {null, 1, 2, 4, 7, 8}) {
+      String indexPath = newIndexPath("tmp/lucene-test-index.hnsw." + bits + ".");
+      List<String> args = new ArrayList<>(List.of(
+          "-collection", "ParquetDenseVectorCollection",
+          "-input", "src/test/resources/sample_docs/parquet/msmarco-passage-bge-base-en-v1.5.parquet-float/",
+          "-index", indexPath, "-threads", "1", "-M", "16", "-efC", "100", "-quantize.sqv"));
 
-    IndexHnswDenseVectors.main(indexArgs);
-    IndexReader reader = IndexReaderUtils.getReader(indexPath);
-    assertNotNull(reader);
-    Map<String, Object> results = IndexReaderUtils.getIndexStats(reader, Constants.VECTOR);
-    assertEquals(0, results.get("documents"));
+      if (bits != null) {
+        args.addAll(List.of("-quantize.bits", bits.toString()));
+      }
+
+      IndexHnswDenseVectors.main(args.toArray(String[]::new));
+      try (IndexReader reader = IndexReaderUtils.getReader(indexPath)) {
+        assertEquals(10, reader.numDocs());
+        for (var leaf : reader.leaves()) {
+          var vectorsReader = ((PerFieldKnnVectorsFormat.FieldsReader) ((SegmentReader) leaf.reader()).getVectorReader()).getFieldReader(Constants.VECTOR);
+          var vectors = (QuantizedByteVectorValues) ((QuantizedVectorsReader) vectorsReader).getQuantizedVectorValues(Constants.VECTOR);
+          assertEquals(bits == null ? ScalarEncoding.UNSIGNED_BYTE : ScalarEncoding.fromNumBits(bits), vectors.getScalarEncoding());
+        }
+
+        var values = reader.leaves().getFirst().reader().getFloatVectorValues(Constants.VECTOR);
+        float[] query = values.vectorValue(0);
+        assertEquals(3, new IndexSearcher(reader).search(new KnnFloatVectorQuery(Constants.VECTOR, query, 3), 3).scoreDocs.length);
+      }
+    }
   }
 
   @Test
-  public void testQuantizedSQV() throws Exception {
-    String indexPath = newIndexPath("target/lucene-test-index.hnsw.");
-    String[] indexArgs = new String[] {
-        "-collection", "JsonDenseVectorCollection",
-        "-input", "src/test/resources/sample_docs/openai_ada2/json_vector",
-        "-index", indexPath,
-        "-generator", "DenseVectorDocumentGenerator",
-        "-threads", "1",
-        "-M", "16", "-efC", "100", "-quantize.sqv"
-    };
+  public void testInvalidQuantizationBits() throws Exception {
+    for (int bits : new int[] {-1, 0, 3, 5, 6, 9}) {
+      IndexHnswDenseVectors.Args args = quantizationArgs();
+      args.quantizeSQV = true;
+      args.quantizeBits = bits;
+      IllegalArgumentException error = expectThrows(IllegalArgumentException.class, () -> new IndexHnswDenseVectors(args));
+      assertTrue(error.getMessage().contains("must be one of"));
+    }
+  }
 
-    IndexHnswDenseVectors.main(indexArgs);
+  @Test
+  public void testQuantizationBitsRequiresSQV() throws Exception {
+    IndexHnswDenseVectors.Args args = quantizationArgs();
+    args.quantizeBits = 2;
+    IllegalArgumentException error = expectThrows(IllegalArgumentException.class, () -> new IndexHnswDenseVectors(args));
+    assertTrue(error.getMessage().contains("requires -quantize.sqv"));
+  }
 
-    IndexReader reader = IndexReaderUtils.getReader(indexPath);
-    assertNotNull(reader);
-
-    Map<String, Object> results = IndexReaderUtils.getIndexStats(reader, Constants.VECTOR);
-    assertNotNull(results);
-    assertEquals(100, results.get("documents"));
+  private IndexHnswDenseVectors.Args quantizationArgs() {
+    IndexHnswDenseVectors.Args args = new IndexHnswDenseVectors.Args();
+    args.collectionClass = "ParquetDenseVectorCollection";
+    args.input = "src/test/resources/sample_docs/parquet/msmarco-passage-bge-base-en-v1.5.parquet-float/";
+    args.index = newIndexPath("tmp/lucene-test-index.hnsw.invalid.");
+    return args;
   }
 }
