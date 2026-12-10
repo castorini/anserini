@@ -41,10 +41,6 @@ public final class SearchHnswDenseVectors<K extends Comparable<K>> implements Ru
   private static final Logger LOG = LogManager.getLogger(SearchHnswDenseVectors.class);
 
   public static class Args extends HnswDenseSearcher.Args {
-    public Args() {
-      efSearch = 1000;
-    }
-
     @Option(name = "-topics", metaVar = "[file]", handler = StringArrayOptionHandler.class, required = true, usage = "topics file")
     public String[] topics;
 
