@@ -53,7 +53,7 @@ public final class SearchHnswDenseVectors<K extends Comparable<K>> implements Ru
     @Option(name = "-topicField", usage = "Topic field that should be used as the query.")
     public String topicField = "vector";
 
-    @Option(name = "-hits", metaVar = "[number]", usage = "max number of hits to return")
+    @Option(name = "-hits", metaVar = "[number]", usage = "max number of hits to return; must not exceed -efSearch")
     public int hits = 1000;
 
     @Option(name = "-runtag", metaVar = "[tag]", usage = "runtag")
@@ -72,6 +72,10 @@ public final class SearchHnswDenseVectors<K extends Comparable<K>> implements Ru
   private final List<String> queries = new ArrayList<>();
 
   public SearchHnswDenseVectors(Args args) throws IOException {
+    if (args.hits > args.efSearch) {
+      throw new IllegalArgumentException("-hits must be less than or equal to -efSearch (hits="
+          + args.hits + ", efSearch=" + args.efSearch + ").");
+    }
     this.args = args;
     this.searcher = new HnswDenseSearcher<>(args);
 

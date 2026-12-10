@@ -65,7 +65,7 @@ public class HnswDenseSearcher<K extends Comparable<K>> extends BaseSearcher<K> 
     public String encoder = null;
 
     @Option(name = "-efSearch", metaVar = "[number]", usage = "efSearch parameter for HNSW search")
-    public int efSearch = 100;
+    public int efSearch = 1000;
 
     @Option(name = "-quiet", metaVar = "[boolean]", usage = "Turns off all logging (except for errors).")
     public boolean quiet = false;

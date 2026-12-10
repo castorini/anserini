@@ -87,27 +87,32 @@ public class SearchHnswDenseVectorsTest extends StdOutStdErrRedirectableLuceneTe
   }
 
   @Test
-  public void testInvalidIndex1() throws Exception {
-    // Fake path that doesn't exist.
-    String[] searchArgs = new String[] {
-        "-index", "/fake/path",
-        "-topics", "src/test/resources/sample_topics/sample-topics.msmarco-passage-dev-openai-ada2.jsonl",
-        "-output", "target/run-" + System.currentTimeMillis(),
-        "-generator", "VectorQueryGenerator",
-        "-topicReader", "JsonIntVector",
-        "-topicField", "vector",
-        "-efSearch", "1000",
-        "-hits", "5"};
-    SearchHnswDenseVectors.main(searchArgs);
+  public void testHitsExceedEfSearch() throws Exception {
+    SearchHnswDenseVectors.main(new String[] {"-index", "/fake/path", "-topics", "unused", "-output", "unused", "-hits", "1000", "-efSearch", "100"});
+    assertEquals("Error: -hits must be less than or equal to -efSearch (hits=1000, efSearch=100).\n", err.toString());
+  }
 
+  @Test
+  public void testHitsEqualEfSearch() throws Exception {
+    SearchHnswDenseVectors.main(new String[] {"-index", "/fake/path", "-topics", "unused", "-output", "unused", "-hits", "100", "-efSearch", "100"});
     assertEquals("Error: \"/fake/path\" does not appear to be a valid index.\n", err.toString());
   }
 
   @Test
-  public void testInvalidIndex2() throws Exception {
-    // Path that does exist, but isn't an index.
+  public void testDefaultHitsAndEfSearch() throws Exception {
+    SearchHnswDenseVectors.Args args = new SearchHnswDenseVectors.Args();
+    assertEquals(1000, args.hits);
+    assertEquals(1000, args.efSearch);
+    SearchHnswDenseVectors.main(new String[] {"-index", "/fake/path", "-topics", "unused", "-output", "unused"});
+    assertEquals("Error: \"/fake/path\" does not appear to be a valid index.\n", err.toString());
+  }
+
+  @Test
+  public void testNonexistentIndex() throws Exception {
+    // Fake path that doesn't exist.
+    String indexPath = createTempDir().resolve("nonexistent").toString();
     String[] searchArgs = new String[] {
-        "-index", "/fake/path",
+        "-index", indexPath,
         "-topics", "src/test/resources/sample_topics/sample-topics.msmarco-passage-dev-openai-ada2.jsonl",
         "-output", "target/run-" + System.currentTimeMillis(),
         "-generator", "VectorQueryGenerator",
@@ -117,7 +122,25 @@ public class SearchHnswDenseVectorsTest extends StdOutStdErrRedirectableLuceneTe
         "-hits", "5"};
     SearchHnswDenseVectors.main(searchArgs);
 
-    assertEquals("Error: \"/fake/path\" does not appear to be a valid index.\n", err.toString());
+    assertEquals("Error: \"" + indexPath + "\" does not appear to be a valid index.\n", err.toString());
+  }
+
+  @Test
+  public void testDirectoryWithoutIndex() throws Exception {
+    // Path that does exist, but isn't an index.
+    String indexPath = createTempDir().toString();
+    String[] searchArgs = new String[] {
+        "-index", indexPath,
+        "-topics", "src/test/resources/sample_topics/sample-topics.msmarco-passage-dev-openai-ada2.jsonl",
+        "-output", "target/run-" + System.currentTimeMillis(),
+        "-generator", "VectorQueryGenerator",
+        "-topicReader", "JsonIntVector",
+        "-topicField", "vector",
+        "-efSearch", "1000",
+        "-hits", "5"};
+    SearchHnswDenseVectors.main(searchArgs);
+
+    assertEquals("Error: \"" + indexPath + "\" does not appear to be a valid index.\n", err.toString());
   }
 
   @Test

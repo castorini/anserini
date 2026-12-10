@@ -94,7 +94,7 @@ bin/run.sh io.anserini.search.SearchHnswDenseVectors \
   -topics collections/msmarco-passage/queries.dev.small.tsv \
   -topicReader TsvInt \
   -output runs/run.msmarco-passage.dev.bge.txt \
-  -encoder BgeBaseEn15 -hits 1000 -efSearch 100 -threads 4
+  -encoder BgeBaseEn15 -hits 1000 -efSearch 1000 -threads 4
 ```
 
 Instead of `SearchCollection`, we use `SearchHnswDenseVectors` since it's a different type of index (HNSW).
