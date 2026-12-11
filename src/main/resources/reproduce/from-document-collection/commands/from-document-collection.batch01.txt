@@ -117,8 +117,6 @@ io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config
 # MS MARCO V2, full indexing
 io.anserini.reproduce.ReproduceFromDocumentCollection --index --verify --search --config msmarco-v2-passage
 io.anserini.reproduce.ReproduceFromDocumentCollection --index --verify --search --config msmarco-v2-passage.d2q-t5
-io.anserini.reproduce.ReproduceFromDocumentCollection --index --verify --search --config msmarco-v2-passage-augmented
-io.anserini.reproduce.ReproduceFromDocumentCollection --index --verify --search --config msmarco-v2-passage-augmented.d2q-t5
 
 io.anserini.reproduce.ReproduceFromDocumentCollection --index --verify --search --config msmarco-v2-passage.unicoil.onnx
 io.anserini.reproduce.ReproduceFromDocumentCollection --index --verify --search --config msmarco-v2-passage.splade-pp-ed.onnx
@@ -203,8 +201,6 @@ io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl21-passage.unicoil.onnx
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl21-passage.splade-pp-ed.onnx
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl21-passage.splade-pp-sd.onnx
-io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl21-passage-augmented
-io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl21-passage-augmented.d2q-t5
 
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl21-doc
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl21-doc.d2q-t5
@@ -217,8 +213,6 @@ io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl22-passage.unicoil.onnx
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl22-passage.splade-pp-ed.onnx
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl22-passage.splade-pp-sd.onnx
-io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl22-passage-augmented
-io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl22-passage-augmented.d2q-t5
 
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl22-doc
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl22-doc.d2q-t5
@@ -231,8 +225,6 @@ io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl23-passage.unicoil.onnx
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl23-passage.splade-pp-ed.onnx
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl23-passage.splade-pp-sd.onnx
-io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl23-passage-augmented
-io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl23-passage-augmented.d2q-t5
 
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl23-doc
 io.anserini.reproduce.ReproduceFromDocumentCollection --verify --search --config dl23-doc.d2q-t5
