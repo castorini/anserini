@@ -32,11 +32,11 @@ topics:
   - name: "[DPR: Natural Questions Test](https://github.com/facebookresearch/DPR)"
     id: dpr.nq.test
     qrels: wiki-all-6-3-tamber.bm25top100.dpr.nq.test
-    topic_reader: DprNq
+    topic_reader: DprJsonl
   - name: "[DPR: TriviaQA Test](https://github.com/facebookresearch/DPR)"
     id: dpr.trivia.test
     qrels: wiki-all-6-3-tamber.bm25top100.dpr.trivia.test
-    topic_reader: DprNq
+    topic_reader: DprJsonl
   - name: "[DPR: SQuAD Test](https://github.com/facebookresearch/DPR)"
     id: dpr.squad.test
     qrels: wiki-all-6-3-tamber.bm25top100.dpr.squad.test
@@ -52,7 +52,7 @@ topics:
   - name: "[EfficientQA: Natural Questions Test](https://efficientqa.github.io/)"
     id: nq.test
     qrels: wiki-all-6-3-tamber.bm25top100.nq.test
-    topic_reader: DprNq
+    topic_reader: DprJsonl
 
 models:
   - name: bm25

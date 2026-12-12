@@ -605,7 +605,7 @@ public class TopicReaderTest {
     assertEquals("Yellowstone National Park/Recreation", topics.get("enwiki:Yellowstone%20National%20Park/Recreation").get("title"));  }
 
   @Test
-  public void testDprNq() throws IOException {
+  public void testDprNaturalQuestions() throws IOException {
     SortedMap<Integer, Map<String, String>> topics;
 
     topics = TopicReader.load(Topics.get("dpr.nq.dev"));
@@ -613,10 +613,10 @@ public class TopicReaderTest {
     assertEquals(8757, topics.size());
     assertEquals(0, (int) topics.firstKey());
     assertEquals("who sings does he love me with reba", topics.get(topics.firstKey()).get("title"));
-    assertEquals("['Linda Davis']", topics.get(topics.firstKey()).get("answers"));
+    assertEquals("[\"Linda Davis\"]", topics.get(topics.firstKey()).get("answers"));
     assertEquals(8756, (int) topics.lastKey());
     assertEquals("when did the gop take control of the house", topics.get(topics.lastKey()).get("title"));
-    assertEquals("['2010']", topics.get(topics.lastKey()).get("answers"));
+    assertEquals("[\"2010\"]", topics.get(topics.lastKey()).get("answers"));
     assertEquals("who did the artwork for pink floyd 's wall", topics.get(1726).get("title"));
 
     topics = TopicReader.load(Topics.get("dpr.nq.test"));
@@ -624,10 +624,10 @@ public class TopicReaderTest {
     assertEquals(3610, topics.size());
     assertEquals(0, (int) topics.firstKey());
     assertEquals("who got the first nobel prize in physics", topics.get(topics.firstKey()).get("title"));
-    assertEquals("['Wilhelm Conrad Röntgen']", topics.get(topics.firstKey()).get("answers"));
+    assertEquals("[\"Wilhelm Conrad Röntgen\"]", topics.get(topics.firstKey()).get("answers"));
     assertEquals(3609, (int) topics.lastKey());
     assertEquals("when did computer become widespread in homes and schools", topics.get(topics.lastKey()).get("title"));
-    assertEquals("['1980s']", topics.get(topics.lastKey()).get("answers"));
+    assertEquals("[\"1980s\"]", topics.get(topics.lastKey()).get("answers"));
     assertEquals("who sings gim me shelter with mick jagger", topics.get(1756).get("title"));
   }
 
@@ -640,20 +640,20 @@ public class TopicReaderTest {
     assertEquals(8837, topics.size());
     assertEquals(0, (int) topics.firstKey());
     assertEquals("The VS-300 was a type of what?", topics.get(topics.firstKey()).get("title"));
-    assertEquals("['🚁', 'Helicopters', 'Civilian helicopter', 'Pescara (helicopter)', 'Cargo helicopter', 'Copter', 'Helecopter', 'List of deadliest helicopter crashes', 'Helichopper', 'Helocopter', 'Cargo Helicopter', 'Helicopter', 'Helicoptor', 'Anatomy of a helicopter']", topics.get(topics.firstKey()).get("answers"));
+    assertEquals("[\"🚁\",\"Helicopters\",\"Civilian helicopter\",\"Pescara (helicopter)\",\"Cargo helicopter\",\"Copter\",\"Helecopter\",\"List of deadliest helicopter crashes\",\"Helichopper\",\"Helocopter\",\"Cargo Helicopter\",\"Helicopter\",\"Helicoptor\",\"Anatomy of a helicopter\"]", topics.get(topics.firstKey()).get("answers"));
     assertEquals(8836, (int) topics.lastKey());
     assertEquals("Name the artist and the title of this 1978 classic that remains popular today: We were at the beach Everybody had matching towels Somebody went under a dock And there they saw a rock It wasnt a rock", topics.get(topics.lastKey()).get("title"));
-    assertEquals("['Rock Lobster by the B-52s']", topics.get(topics.lastKey()).get("answers"));
+    assertEquals("[\"Rock Lobster by the B-52s\"]", topics.get(topics.lastKey()).get("answers"));
 
     topics = TopicReader.load(Topics.get("dpr.trivia.test"));
     assertNotNull(topics);
     assertEquals(11313, topics.size());
     assertEquals(0, (int) topics.firstKey());
     assertEquals("Who was the man behind The Chipmunks?", topics.get(topics.firstKey()).get("title"));
-    assertEquals("['David Seville']", topics.get(topics.firstKey()).get("answers"));
+    assertEquals("[\"David Seville\"]", topics.get(topics.firstKey()).get("answers"));
     assertEquals(11312, (int) topics.lastKey());
     assertEquals("In what outdoor sport, sanctioned by the NHPA, do you score 3 points for a ringer, 2 for a leaner, and the closet scores a point?", topics.get(topics.lastKey()).get("title"));
-    assertEquals("['Horseshoe pit', 'Horseshoes (game)', 'Horseshoes', 'Horseshoe Pitching', 'Horse shoes', 'Horseshoe pitching', 'Horseshoe throwing']", topics.get(topics.lastKey()).get("answers"));
+    assertEquals("[\"Horseshoe pit\",\"Horseshoes (game)\",\"Horseshoes\",\"Horseshoe Pitching\",\"Horse shoes\",\"Horseshoe pitching\",\"Horseshoe throwing\"]", topics.get(topics.lastKey()).get("answers"));
   }
 
   @Test
@@ -710,10 +710,10 @@ public class TopicReaderTest {
     assertEquals(8757, topics.size());
     assertEquals(0, (int) topics.firstKey());
     assertEquals("who sings does he love me with reba", topics.get(topics.firstKey()).get("title"));
-    assertEquals("['Linda Davis']", topics.get(topics.firstKey()).get("answers"));
+    assertEquals("[\"Linda Davis\"]", topics.get(topics.firstKey()).get("answers"));
     assertEquals(8756, (int) topics.lastKey());
     assertEquals("when did the gop take control of the house", topics.get(topics.lastKey()).get("title"));
-    assertEquals("['2010']", topics.get(topics.lastKey()).get("answers"));
+    assertEquals("[\"2010\"]", topics.get(topics.lastKey()).get("answers"));
     assertEquals("who did the artwork for pink floyd's wall", topics.get(1726).get("title"));
 
     topics = TopicReader.load(Topics.get("nq.test"));
@@ -721,10 +721,10 @@ public class TopicReaderTest {
     assertEquals(3610, topics.size());
     assertEquals(0, (int) topics.firstKey());
     assertEquals("who got the first nobel prize in physics", topics.get(topics.firstKey()).get("title"));
-    assertEquals("['Wilhelm Conrad Röntgen']", topics.get(topics.firstKey()).get("answers"));
+    assertEquals("[\"Wilhelm Conrad Röntgen\"]", topics.get(topics.firstKey()).get("answers"));
     assertEquals(3609, (int) topics.lastKey());
     assertEquals("when did computer become widespread in homes and schools", topics.get(topics.lastKey()).get("title"));
-    assertEquals("['1980s']", topics.get(topics.lastKey()).get("answers"));
+    assertEquals("[\"1980s\"]", topics.get(topics.lastKey()).get("answers"));
     assertEquals("who sings gimme shelter with mick jagger", topics.get(1756).get("title"));
   }
 
