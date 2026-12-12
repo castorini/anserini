@@ -162,7 +162,6 @@ public class DataModel {
   private List<Metric> metrics;
   private List<Model> models;
   private List<Topic> topics;
-  private List<Conversion> conversions;
 
   public List<Metric> getMetrics() {
     return metrics;
@@ -188,21 +187,12 @@ public class DataModel {
     this.models = models;
   }
 
-  public List<Conversion> getConversions() {
-    return conversions;
-  }
-
-  public void setConversions(List<Conversion> conversions) {
-    this.conversions = conversions;
-  }
-
   public static class Topic {
     private String name;
     private String id;
     private String path;
     private String qrels;
     private String topic_reader;
-    private String convert_params;
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
@@ -214,8 +204,6 @@ public class DataModel {
     public void setQrels(String qrels) { this.qrels = qrels; }
     public String getTopic_reader() { return topic_reader; }
     public void setTopic_reader(String topic_reader) { this.topic_reader = topic_reader; }
-    public String getConvert_params() { return convert_params; }
-    public void setConvert_params(String convert_params) { this.convert_params = convert_params; }
   }
 
   public static class Model {
@@ -240,22 +228,6 @@ public class DataModel {
 
     public Map<String, List<Float>> getTolerance() { return tolerance; }
     public void setTolerance(Map<String, List<Float>> tolerance) { this.tolerance = tolerance; }
-  }
-
-  public static class Conversion {
-    private String command;
-    private String in_file_ext;
-    private String out_file_ext;
-    private String params;
-
-    public String getCommand() { return command; }
-    public void setCommand(String command) { this.command = command; }
-    public String getIn_file_ext() { return in_file_ext; }
-    public void setIn_file_ext(String in_file_ext) { this.in_file_ext = in_file_ext; }
-    public String getOut_file_ext() { return out_file_ext; }
-    public void setOut_file_ext(String out_file_ext) { this.out_file_ext = out_file_ext; }
-    public String getParams() { return params; }
-    public void setParams(String params) { this.params = params; }
   }
 
   public static class Metric {
@@ -340,34 +312,6 @@ public class DataModel {
     return builder.toString().trim();
   }
 
-  public String generateConvertingCommand(String collection) {
-    StringBuilder builder = new StringBuilder();
-    if(getConversions() != null){
-      for(Conversion conversion : getConversions()) {
-        for (Model model : getModels()) {
-          for (Topic topic : getTopics()) {
-            builder.append(conversion.getCommand()).append(" \\\n");
-            builder.append("  --index").append(" ").append(getIndex_path()).append(" \\\n");
-            builder.append("  --topics").append(" ").append(topic.getId()).append(" \\\n");
-            builder.append("  --input").append(" ").append(generateRunFile(model, topic)).append((conversion.getIn_file_ext() == null) ? "" : conversion.getIn_file_ext()).append(" \\\n");
-            builder.append("  --output").append(" ").append(generateRunFile(model, topic)).append(conversion.getOut_file_ext()).append(" \\\n");
-            if (conversion.getParams() != null) {
-              builder.append("  ").append(conversion.getParams());
-            }
-            if (topic.getConvert_params() != null) {
-              builder.append("  ").append(topic.getConvert_params());
-            }
-            builder.append(" &"); // nohup
-            builder.append("\n");
-          }
-          builder.append("\n");
-        }
-      }
-    }
-
-    return builder.toString().trim();
-  }
-
   public String generateEvalCommand(String collection) {
     StringBuilder builder = new StringBuilder();
     for (Model model : getModels()) {
@@ -384,11 +328,6 @@ public class DataModel {
             evalCmdResidual += " " + topic.getQrels();
           }
           evalCmdResidual += " " + generateRunFile(model, topic);
-          List<Conversion> conversions = getConversions();
-          if(conversions != null){
-            Conversion lastConversion = conversions.get(conversions.size() - 1);
-            evalCmdResidual += lastConversion.getOut_file_ext();
-          }
           evalCmdResidual += "\n";
           if (eval.isCan_combine() || evalCmdOption.isEmpty()) {
             combinedEvalCmd.putIfAbsent(evalCmd, new HashMap<>());
