@@ -49,13 +49,13 @@ After indexing has completed, you should be able to perform retrieval as follows
 bin/run.sh io.anserini.search.SearchCollection \
   -index indexes/lucene-inverted.wiki-all-6-3-tamber/ \
   -topics dpr.nq.test \
-  -topicReader DprNq \
+  -topicReader DprJsonl \
   -output runs/run.lucene-inverted.wiki-all-6-3-tamber.model-bm25.topics-dpr.nq.test.txt \
   -bm25 -hits 100 &
 bin/run.sh io.anserini.search.SearchCollection \
   -index indexes/lucene-inverted.wiki-all-6-3-tamber/ \
   -topics dpr.trivia.test \
-  -topicReader DprNq \
+  -topicReader DprJsonl \
   -output runs/run.lucene-inverted.wiki-all-6-3-tamber.model-bm25.topics-dpr.trivia.test.txt \
   -bm25 -hits 100 &
 bin/run.sh io.anserini.search.SearchCollection \
@@ -79,7 +79,7 @@ bin/run.sh io.anserini.search.SearchCollection \
 bin/run.sh io.anserini.search.SearchCollection \
   -index indexes/lucene-inverted.wiki-all-6-3-tamber/ \
   -topics nq.test \
-  -topicReader DprNq \
+  -topicReader DprJsonl \
   -output runs/run.lucene-inverted.wiki-all-6-3-tamber.model-bm25.topics-nq.test.txt \
   -bm25 -hits 100 &
 ```

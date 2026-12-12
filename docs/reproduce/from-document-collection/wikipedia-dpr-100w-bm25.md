@@ -46,13 +46,13 @@ After indexing has completed, you should be able to perform retrieval as follows
 bin/run.sh io.anserini.search.SearchCollection \
   -index indexes/lucene-inverted.wikipedia-dpr-100w/ \
   -topics dpr.nq.test \
-  -topicReader DprNq \
+  -topicReader DprJsonl \
   -output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.nq.test.txt \
   -bm25 -hits 100 &
 bin/run.sh io.anserini.search.SearchCollection \
   -index indexes/lucene-inverted.wikipedia-dpr-100w/ \
   -topics dpr.trivia.test \
-  -topicReader DprNq \
+  -topicReader DprJsonl \
   -output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.trivia.test.txt \
   -bm25 -hits 100 &
 bin/run.sh io.anserini.search.SearchCollection \
@@ -76,7 +76,7 @@ bin/run.sh io.anserini.search.SearchCollection \
 bin/run.sh io.anserini.search.SearchCollection \
   -index indexes/lucene-inverted.wikipedia-dpr-100w/ \
   -topics nq.test \
-  -topicReader DprNq \
+  -topicReader DprJsonl \
   -output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-nq.test.txt \
   -bm25 -hits 100 &
 ```
