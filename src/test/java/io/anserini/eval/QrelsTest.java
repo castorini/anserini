@@ -42,7 +42,7 @@ public class QrelsTest{
 
   @Test
   public void testTotalCount() {
-    assertEquals(306, Qrels.names().size());
+    assertEquals(312, Qrels.names().size());
     assertFalse(Qrels.names().contains("this-qrels-name-does-not-exist"));
   }
 

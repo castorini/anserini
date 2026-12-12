@@ -12,62 +12,61 @@ index_stats:
   documents (non-empty): 21015324
   total terms: 1512973244
 
-conversions:  
-  - command: python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run
-    params: 
-    in_file_ext: "" 
-    out_file_ext: .json
-
 metrics:
-  - metric: top_20_accuracy
-    command: python -m pyserini.eval.evaluate_dpr_retrieval
-    params:  --topk 20 --retrieval
-    separator: " "
-    parse_index: 1
+  - metric: Success@20
+    command: bin/trec_eval
+    params: -c -m success.20
+    separator: "\t"
+    parse_index: 2
     metric_precision: 4
     can_combine: false
-  - metric: top_100_accuracy
-    command: python -m pyserini.eval.evaluate_dpr_retrieval
-    params:  --topk 100 --retrieval
-    separator: " "
-    parse_index: 1
+  - metric: Success@100
+    command: bin/trec_eval
+    params: -c -m success.100
+    separator: "\t"
+    parse_index: 2
     metric_precision: 4
     can_combine: false
-    
+
 topics:
   - name: "[DPR: Natural Questions Test](https://github.com/facebookresearch/DPR)"
     id: dpr.nq.test
+    qrels: wikipedia-dpr-100w.bm25top100.dpr.nq.test
     topic_reader: DprNq
   - name: "[DPR: TriviaQA Test](https://github.com/facebookresearch/DPR)"
     id: dpr.trivia.test
+    qrels: wikipedia-dpr-100w.bm25top100.dpr.trivia.test
     topic_reader: DprNq
   - name: "[DPR: SQuAD Test](https://github.com/facebookresearch/DPR)"
     id: dpr.squad.test
+    qrels: wikipedia-dpr-100w.bm25top100.dpr.squad.test
     topic_reader: DprJsonl
   - name: "[DPR: WebQuestions Test](https://github.com/facebookresearch/DPR)"
     id: dpr.wq.test
+    qrels: wikipedia-dpr-100w.bm25top100.dpr.wq.test
     topic_reader: DprJsonl
   - name: "[DPR: CuratedTREC Test](https://github.com/facebookresearch/DPR)"
     id: dpr.curated.test
+    qrels: wikipedia-dpr-100w.bm25top100.dpr.curated.test
     topic_reader: DprJsonl
-    convert_params: --regex
   - name: "[EfficientQA: Natural Questions Test](https://efficientqa.github.io/)"
     id: nq.test
+    qrels: wikipedia-dpr-100w.bm25top100.nq.test
     topic_reader: DprNq
 
 models:
   - name: bm25
     display: BM25 (default parameters)
-    params: -bm25
+    params: -bm25 -hits 100
     results:
-      top_20_accuracy:
+      Success@20:
         - 0.6294
         - 0.7641
         - 0.7109
-        - 0.6240
+        - 0.6235
         - 0.8069
         - 0.6399
-      top_100_accuracy:
+      Success@100:
         - 0.7825
         - 0.8315
         - 0.8184
