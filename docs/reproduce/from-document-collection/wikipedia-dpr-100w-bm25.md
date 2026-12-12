@@ -22,7 +22,7 @@ Typical indexing command:
 
 ```bash
 bin/run.sh io.anserini.index.IndexCollection \
-  -threads 43 \
+  -threads 8 \
   -collection JsonCollection \
   -input /path/to/wikipedia-dpr-100w \
   -generator DefaultLuceneDocumentGenerator \
@@ -48,109 +48,69 @@ bin/run.sh io.anserini.search.SearchCollection \
   -topics dpr.nq.test \
   -topicReader DprNq \
   -output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.nq.test.txt \
-  -bm25 &
+  -bm25 -hits 100 &
 bin/run.sh io.anserini.search.SearchCollection \
   -index indexes/lucene-inverted.wikipedia-dpr-100w/ \
   -topics dpr.trivia.test \
   -topicReader DprNq \
   -output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.trivia.test.txt \
-  -bm25 &
+  -bm25 -hits 100 &
 bin/run.sh io.anserini.search.SearchCollection \
   -index indexes/lucene-inverted.wikipedia-dpr-100w/ \
   -topics dpr.squad.test \
   -topicReader DprJsonl \
   -output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.squad.test.txt \
-  -bm25 &
+  -bm25 -hits 100 &
 bin/run.sh io.anserini.search.SearchCollection \
   -index indexes/lucene-inverted.wikipedia-dpr-100w/ \
   -topics dpr.wq.test \
   -topicReader DprJsonl \
   -output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.wq.test.txt \
-  -bm25 &
+  -bm25 -hits 100 &
 bin/run.sh io.anserini.search.SearchCollection \
   -index indexes/lucene-inverted.wikipedia-dpr-100w/ \
   -topics dpr.curated.test \
   -topicReader DprJsonl \
   -output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.curated.test.txt \
-  -bm25 &
+  -bm25 -hits 100 &
 bin/run.sh io.anserini.search.SearchCollection \
   -index indexes/lucene-inverted.wikipedia-dpr-100w/ \
   -topics nq.test \
   -topicReader DprNq \
   -output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-nq.test.txt \
-  -bm25 &
+  -bm25 -hits 100 &
 ```
 
-The trec format will need to be converted to DPR's JSON format for evaluation:
-```bash
-python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --index indexes/lucene-inverted.wikipedia-dpr-100w/ \
-  --topics dpr.nq.test \
-  --input runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.nq.test.txt \
-  --output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.nq.test.txt.json \
- &
-python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --index indexes/lucene-inverted.wikipedia-dpr-100w/ \
-  --topics dpr.trivia.test \
-  --input runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.trivia.test.txt \
-  --output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.trivia.test.txt.json \
- &
-python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --index indexes/lucene-inverted.wikipedia-dpr-100w/ \
-  --topics dpr.squad.test \
-  --input runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.squad.test.txt \
-  --output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.squad.test.txt.json \
- &
-python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --index indexes/lucene-inverted.wikipedia-dpr-100w/ \
-  --topics dpr.wq.test \
-  --input runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.wq.test.txt \
-  --output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.wq.test.txt.json \
- &
-python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --index indexes/lucene-inverted.wikipedia-dpr-100w/ \
-  --topics dpr.curated.test \
-  --input runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.curated.test.txt \
-  --output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.curated.test.txt.json \
-  --regex &
-python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --index indexes/lucene-inverted.wikipedia-dpr-100w/ \
-  --topics nq.test \
-  --input runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-nq.test.txt \
-  --output runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-nq.test.txt.json \
- &
-```
-
-Evaluation can be performed using scripts from pyserini:
+Evaluation can be performed using `trec_eval`:
 
 ```bash
-python -m pyserini.eval.evaluate_dpr_retrieval --topk 20 --retrieval runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.nq.test.txt.json
-python -m pyserini.eval.evaluate_dpr_retrieval --topk 100 --retrieval runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.nq.test.txt.json
-python -m pyserini.eval.evaluate_dpr_retrieval --topk 20 --retrieval runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.trivia.test.txt.json
-python -m pyserini.eval.evaluate_dpr_retrieval --topk 100 --retrieval runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.trivia.test.txt.json
-python -m pyserini.eval.evaluate_dpr_retrieval --topk 20 --retrieval runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.squad.test.txt.json
-python -m pyserini.eval.evaluate_dpr_retrieval --topk 100 --retrieval runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.squad.test.txt.json
-python -m pyserini.eval.evaluate_dpr_retrieval --topk 20 --retrieval runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.wq.test.txt.json
-python -m pyserini.eval.evaluate_dpr_retrieval --topk 100 --retrieval runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.wq.test.txt.json
-python -m pyserini.eval.evaluate_dpr_retrieval --topk 20 --retrieval runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.curated.test.txt.json
-python -m pyserini.eval.evaluate_dpr_retrieval --topk 100 --retrieval runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.curated.test.txt.json
-python -m pyserini.eval.evaluate_dpr_retrieval --topk 20 --retrieval runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-nq.test.txt.json
-python -m pyserini.eval.evaluate_dpr_retrieval --topk 100 --retrieval runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-nq.test.txt.json
+bin/trec_eval -c -m success.20 wikipedia-dpr-100w.bm25top100.dpr.nq.test runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.nq.test.txt
+bin/trec_eval -c -m success.100 wikipedia-dpr-100w.bm25top100.dpr.nq.test runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.nq.test.txt
+bin/trec_eval -c -m success.20 wikipedia-dpr-100w.bm25top100.dpr.trivia.test runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.trivia.test.txt
+bin/trec_eval -c -m success.100 wikipedia-dpr-100w.bm25top100.dpr.trivia.test runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.trivia.test.txt
+bin/trec_eval -c -m success.20 wikipedia-dpr-100w.bm25top100.dpr.squad.test runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.squad.test.txt
+bin/trec_eval -c -m success.100 wikipedia-dpr-100w.bm25top100.dpr.squad.test runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.squad.test.txt
+bin/trec_eval -c -m success.20 wikipedia-dpr-100w.bm25top100.dpr.wq.test runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.wq.test.txt
+bin/trec_eval -c -m success.100 wikipedia-dpr-100w.bm25top100.dpr.wq.test runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.wq.test.txt
+bin/trec_eval -c -m success.20 wikipedia-dpr-100w.bm25top100.dpr.curated.test runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.curated.test.txt
+bin/trec_eval -c -m success.100 wikipedia-dpr-100w.bm25top100.dpr.curated.test runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-dpr.curated.test.txt
+bin/trec_eval -c -m success.20 wikipedia-dpr-100w.bm25top100.nq.test runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-nq.test.txt
+bin/trec_eval -c -m success.100 wikipedia-dpr-100w.bm25top100.nq.test runs/run.lucene-inverted.wikipedia-dpr-100w.model-bm25.topics-nq.test.txt
 ```
 
 ## Effectiveness
 
 With the above commands, you should be able to reproduce the following results:
 
-| **top_20_accuracy**                                                    | **BM25 (default parameters)** |
+| **Success@20**                                                         | **BM25 (default parameters)** |
 |:-----------------------------------------------------------------------|:-----------------------------:|
 | [DPR: Natural Questions Test](https://github.com/facebookresearch/DPR) | 0.6294                        |
 | [DPR: TriviaQA Test](https://github.com/facebookresearch/DPR)          | 0.7641                        |
 | [DPR: SQuAD Test](https://github.com/facebookresearch/DPR)             | 0.7109                        |
-| [DPR: WebQuestions Test](https://github.com/facebookresearch/DPR)      | 0.6240                        |
+| [DPR: WebQuestions Test](https://github.com/facebookresearch/DPR)      | 0.6235                        |
 | [DPR: CuratedTREC Test](https://github.com/facebookresearch/DPR)       | 0.8069                        |
 | [EfficientQA: Natural Questions Test](https://efficientqa.github.io/)  | 0.6399                        |
-| **top_100_accuracy**                                                   | **BM25 (default parameters)** |
+| **Success@100**                                                        | **BM25 (default parameters)** |
 | [DPR: Natural Questions Test](https://github.com/facebookresearch/DPR) | 0.7825                        |
 | [DPR: TriviaQA Test](https://github.com/facebookresearch/DPR)          | 0.8315                        |
 | [DPR: SQuAD Test](https://github.com/facebookresearch/DPR)             | 0.8184                        |
