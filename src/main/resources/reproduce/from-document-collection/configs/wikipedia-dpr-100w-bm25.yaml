@@ -5,7 +5,7 @@ corpus_path: collections/wikipedia/wikipedia-dpr-100w
 index_path: indexes/lucene-inverted.wikipedia-dpr-100w/
 collection_class: JsonCollection
 generator_class: DefaultLuceneDocumentGenerator
-index_threads: 43
+index_threads: 8
 index_options: -storeRaw
 index_stats:
   documents: 21015324

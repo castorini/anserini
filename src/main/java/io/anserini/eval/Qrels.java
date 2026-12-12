@@ -38,7 +38,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.anserini.util.CacheDirectoryResolver;
 
 public class Qrels {
-  private static final String COMMIT_ID = "0b926c9de23070c54134f73a649968e22d7e05cc";
+  private static final String COMMIT_ID = "c0cce35a4996df7d78a4f7c6d745fa9f50fce7ba";
   public static final String URL = "https://raw.githubusercontent.com/castorini/eval/" + COMMIT_ID + "/qrels/";
 
   private static final String QRELS_URL = "https://raw.githubusercontent.com/castorini/eval/" + COMMIT_ID + "/qrels.json";

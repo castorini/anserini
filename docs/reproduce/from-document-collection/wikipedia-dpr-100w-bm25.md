@@ -22,7 +22,7 @@ Typical indexing command:
 
 ```bash
 bin/run.sh io.anserini.index.IndexCollection \
-  -threads 43 \
+  -threads 8 \
   -collection JsonCollection \
   -input /path/to/wikipedia-dpr-100w \
   -generator DefaultLuceneDocumentGenerator \
