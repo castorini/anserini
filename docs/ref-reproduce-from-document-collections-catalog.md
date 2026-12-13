@@ -157,8 +157,6 @@ Here are all the available configurations:
 + [`msmarco-v2-passage.unicoil.onnx`](../src/main/resources/reproduce/from-document-collection/configs/msmarco-v2-passage.unicoil.onnx.yaml)
 + [`msmarco-v2-passage.splade-pp-ed.onnx`](../src/main/resources/reproduce/from-document-collection/configs/msmarco-v2-passage.splade-pp-ed.onnx.yaml) [[docs](reproduce/from-document-collection/msmarco-v2-passage.splade-pp-ed.onnx.md)]
 + [`msmarco-v2-passage.splade-pp-sd.onnx`](../src/main/resources/reproduce/from-document-collection/configs/msmarco-v2-passage.splade-pp-sd.onnx.yaml) [[docs](reproduce/from-document-collection/msmarco-v2-passage.splade-pp-sd.onnx.md)]
-+ [`msmarco-v2-passage-augmented`](../src/main/resources/reproduce/from-document-collection/configs/msmarco-v2-passage-augmented.yaml) [[docs](reproduce/from-document-collection/msmarco-v2-passage-augmented.md)]
-+ [`msmarco-v2-passage-augmented.d2q-t5`](../src/main/resources/reproduce/from-document-collection/configs/msmarco-v2-passage-augmented.d2q-t5.yaml) [[docs](reproduce/from-document-collection/msmarco-v2-passage-augmented.d2q-t5.md)]
 + [`msmarco-v2-doc`](../src/main/resources/reproduce/from-document-collection/configs/msmarco-v2-doc.yaml) [[docs](reproduce/from-document-collection/msmarco-v2-doc.md)]
 + [`msmarco-v2-doc.d2q-t5`](../src/main/resources/reproduce/from-document-collection/configs/msmarco-v2-doc.d2q-t5.yaml) [[docs](reproduce/from-document-collection/msmarco-v2-doc.d2q-t5.md)]
 + [`msmarco-v2-doc-segmented`](../src/main/resources/reproduce/from-document-collection/configs/msmarco-v2-doc-segmented.yaml) [[docs](reproduce/from-document-collection/msmarco-v2-doc-segmented.md)]
@@ -169,8 +167,6 @@ Here are all the available configurations:
 + [`dl21-passage.unicoil.onnx`](../src/main/resources/reproduce/from-document-collection/configs/dl21-passage.unicoil.onnx.yaml)
 + [`dl21-passage.splade-pp-ed.onnx`](../src/main/resources/reproduce/from-document-collection/configs/dl21-passage.splade-pp-ed.onnx.yaml) [[docs](reproduce/from-document-collection/dl21-passage.splade-pp-ed.onnx.md)]
 + [`dl21-passage.splade-pp-sd.onnx`](../src/main/resources/reproduce/from-document-collection/configs/dl21-passage.splade-pp-sd.onnx.yaml) [[docs](reproduce/from-document-collection/dl21-passage.splade-pp-sd.onnx.md)]
-+ [`dl21-passage-augmented`](../src/main/resources/reproduce/from-document-collection/configs/dl21-passage-augmented.yaml) [[docs](reproduce/from-document-collection/dl21-passage-augmented.md)]
-+ [`dl21-passage-augmented.d2q-t5`](../src/main/resources/reproduce/from-document-collection/configs/dl21-passage-augmented.d2q-t5.yaml) [[docs](reproduce/from-document-collection/dl21-passage-augmented.d2q-t5.md)]
 + [`dl21-doc`](../src/main/resources/reproduce/from-document-collection/configs/dl21-doc.yaml) [[docs](reproduce/from-document-collection/dl21-doc.md)]
 + [`dl21-doc.d2q-t5`](../src/main/resources/reproduce/from-document-collection/configs/dl21-doc.d2q-t5.yaml) [[docs](reproduce/from-document-collection/dl21-doc.d2q-t5.md)]
 + [`dl21-doc-segmented`](../src/main/resources/reproduce/from-document-collection/configs/dl21-doc-segmented.yaml) [[docs](reproduce/from-document-collection/dl21-doc-segmented.md)]
@@ -181,8 +177,6 @@ Here are all the available configurations:
 + [`dl22-passage.unicoil.onnx`](../src/main/resources/reproduce/from-document-collection/configs/dl22-passage.unicoil.onnx.yaml)
 + [`dl22-passage.splade-pp-ed.onnx`](../src/main/resources/reproduce/from-document-collection/configs/dl22-passage.splade-pp-ed.onnx.yaml) [[docs](reproduce/from-document-collection/dl22-passage.splade-pp-ed.onnx.md)]
 + [`dl22-passage.splade-pp-sd.onnx`](../src/main/resources/reproduce/from-document-collection/configs/dl22-passage.splade-pp-sd.onnx.yaml) [[docs](reproduce/from-document-collection/dl22-passage.splade-pp-sd.onnx.md)]
-+ [`dl22-passage-augmented`](../src/main/resources/reproduce/from-document-collection/configs/dl22-passage-augmented.yaml) [[docs](reproduce/from-document-collection/dl22-passage-augmented.md)]
-+ [`dl22-passage-augmented.d2q-t5`](../src/main/resources/reproduce/from-document-collection/configs/dl22-passage-augmented.d2q-t5.yaml) [[docs](reproduce/from-document-collection/dl22-passage-augmented.d2q-t5.md)]
 + [`dl22-doc`](../src/main/resources/reproduce/from-document-collection/configs/dl22-doc.yaml) [[docs](reproduce/from-document-collection/dl22-doc.md)]
 + [`dl22-doc.d2q-t5`](../src/main/resources/reproduce/from-document-collection/configs/dl22-doc.d2q-t5.yaml) [[docs](reproduce/from-document-collection/dl22-doc.d2q-t5.md)]
 + [`dl22-doc-segmented`](../src/main/resources/reproduce/from-document-collection/configs/dl22-doc-segmented.yaml) [[docs](reproduce/from-document-collection/dl22-doc-segmented.md)]
@@ -193,8 +187,6 @@ Here are all the available configurations:
 + [`dl23-passage.unicoil.onnx`](../src/main/resources/reproduce/from-document-collection/configs/dl23-passage.unicoil.onnx.yaml)
 + [`dl23-passage.splade-pp-ed.onnx`](../src/main/resources/reproduce/from-document-collection/configs/dl23-passage.splade-pp-ed.onnx.yaml) [[docs](reproduce/from-document-collection/dl23-passage.splade-pp-ed.onnx.md)]
 + [`dl23-passage.splade-pp-sd.onnx`](../src/main/resources/reproduce/from-document-collection/configs/dl23-passage.splade-pp-sd.onnx.yaml) [[docs](reproduce/from-document-collection/dl23-passage.splade-pp-sd.onnx.md)]
-+ [`dl23-passage-augmented`](../src/main/resources/reproduce/from-document-collection/configs/dl23-passage-augmented.yaml) [[docs](reproduce/from-document-collection/dl23-passage-augmented.md)]
-+ [`dl23-passage-augmented.d2q-t5`](../src/main/resources/reproduce/from-document-collection/configs/dl23-passage-augmented.d2q-t5.yaml) [[docs](reproduce/from-document-collection/dl23-passage-augmented.d2q-t5.md)]
 + [`dl23-doc`](../src/main/resources/reproduce/from-document-collection/configs/dl23-doc.yaml) [[docs](reproduce/from-document-collection/dl23-doc.md)]
 + [`dl23-doc.d2q-t5`](../src/main/resources/reproduce/from-document-collection/configs/dl23-doc.d2q-t5.yaml) [[docs](reproduce/from-document-collection/dl23-doc.d2q-t5.md)]
 + [`dl23-doc-segmented`](../src/main/resources/reproduce/from-document-collection/configs/dl23-doc-segmented.yaml) [[docs](reproduce/from-document-collection/dl23-doc-segmented.md)]
