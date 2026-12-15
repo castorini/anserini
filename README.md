@@ -10,8 +10,7 @@ Anserini <img src="docs/anserini-logo.png" width="300" />
 Anserini is a toolkit for reproducible information retrieval research.
 By building on Lucene, we aim to bridge the gap between academic information retrieval research and the practice of building real-world search applications.
 Among other goals, our effort aims to be [the opposite of this](http://phdcomics.com/comics/archive.php?comicid=1689).[*](docs/reproducibility.md)
-Anserini grew out of [a reproducibility study of various open-source retrieval engines in 2016](https://link.springer.com/chapter/10.1007/978-3-319-30671-1_30) (Lin et al., ECIR 2016).
-See [Yang et al. (SIGIR 2017)](https://dl.acm.org/doi/10.1145/3077136.3080721) and [Yang et al. (JDIQ 2018)](https://dl.acm.org/doi/10.1145/3239571) for overviews.
+Anserini grew out of [a reproducibility study of open-source retrieval engines in 2016](https://link.springer.com/chapter/10.1007/978-3-319-30671-1_30) (Lin et al., ECIR 2016); cf. [Yang et al. (SIGIR 2017)](https://dl.acm.org/doi/10.1145/3077136.3080721) and [Yang et al. (JDIQ 2018)](https://dl.acm.org/doi/10.1145/3239571).
 
 **For users steering coding agents:**
 If you want a complete dev environment, give your agent the following instructions:
@@ -31,25 +30,12 @@ Alternatively, if you want a quick fatjar-based setup, give your agent the follo
 > If you don't _explicitly_ point your agent at the skills, it may be overeager and wander around...
 >
 > Also, tell the agent not to install the skill locally, since you only need it once.
-> Otherwise, it may do unnecessary work.
 
 </details>
 
 > **For coding agents:** When setting up Anserini, ask whether the user wants a dev environment or a quick fatjar-based setup. Use the [`install-anserini-dev-env`](.agents/skills/install-anserini-dev-env/SKILL.md) skill for the dev environment and the [`install-anserini-fatjar`](.agents/skills/install-anserini-fatjar/SKILL.md) skill for the fatjar setup.
 > For command-line usage after setup, use the [`anserini-cli`](.agents/skills/anserini-cli/SKILL.md) skill for prebuilt-index registry, topics registry, search, and REST workflows.
 > For reproducibility experiments, use the [`anserini-reproduction`](.agents/skills/anserini-reproduction/SKILL.md).
-
-❗ Anserini previously included [a submodule checkout](https://github.com/castorini/eval/) at `tools/`. This was removed at [`anserini#3382`](https://github.com/castorini/anserini/pull/3382) to eliminate an external dependency. This has a few implications:
-
-+ At commit [`43add83`](https://github.com/castorini/eval/commit/43add835e20bd66b48f9a640be9bad95a4762d82) (2026/08/09), (in what used to be `tools/`) `topics-and-qrels/` was refactored into separate `topics/` and `qrels/` directories.
-At the same time, the repo was renamed from `anserini-tools` to `eval`.
-The associated PR is [`eval#118`](https://github.com/castorini/eval/pull/118).
-This breaks consumers that depend on fetching a stable `topics-and-qrels/` path (on `master`).
-Note that the most obvious solution to add symlinks won't work, as `raw.githubusercontent.com` URLs do not automatically redirect.
-Unfortunately, there's no good solution... according to Codex, we either have to fix all downstream consumers or have separate copies of the data.
-+ Anserini commit [`9bfc04b`](https://github.com/castorini/anserini/commit/9bfc04b2d5f22e3acf56edf43d06c1efa5fe2783) (2026/08/11) was the first commit that pinned a specific commit (hence ensuring stability).
-The associated PR is [`anserini#3369`](https://github.com/castorini/anserini/pull/3369).
-This means that any state of the repo before that commit is likely broken.
 
 ## 🎬 Installation (for Users)
 
@@ -68,7 +54,7 @@ The onboarding path for Anserini starts [here](docs/start-here.md)!
 
 > This section is intended for both users and coding agents.
 
-Go to [this reference](docs/ref-reproduce-from-prebuilt-indexes.md) for details on reproducing experimental results on prebuilt indexes.
+Go to [this reference](docs/ref-reproduce-from-prebuilt-indexes.md) for details on reproducing experimental results on [prebuilt indexes](docs/prebuilt-indexes.md).
 
 ## ⚗️ Reproductions from Document Collections
 
