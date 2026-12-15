@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
- package io.anserini.search.topicreader;
+package io.anserini.search.topicreader;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -28,29 +28,29 @@ import java.util.SortedMap;
 import java.util.TreeMap;
 
 public class DprJsonlTopicReader extends TopicReader<Integer> {
-    private static final String QUESTION_KEY = "question";
-    private static final String ANSWERS_KEY = "answer";
+  private static final String QUESTION_KEY = "question";
+  private static final String ANSWERS_KEY = "answer";
 
-    public DprJsonlTopicReader(Path topicFile) throws IOException {
-        super(topicFile);
+  public DprJsonlTopicReader(Path topicFile) throws IOException {
+    super(topicFile);
+  }
+
+  @Override
+  public SortedMap<Integer, Map<String, String>> read(BufferedReader reader) throws IOException {
+    SortedMap<Integer, Map<String, String>> map = new TreeMap<>();
+    String line;
+    Integer topicID = 0;
+    ObjectMapper mapper = new ObjectMapper();
+    while ((line = reader.readLine()) != null) {
+      line = line.trim();
+      JsonNode lineNode = mapper.readerFor(JsonNode.class).readTree(line);
+      Map<String, String> fields = new HashMap<>();
+      fields.put("title", lineNode.get(QUESTION_KEY).asText());
+      fields.put("answers", lineNode.get(ANSWERS_KEY).toString());
+      map.put(topicID, fields);
+      topicID += 1;
     }
 
-    @Override
-    public SortedMap<Integer, Map<String, String>> read(BufferedReader reader) throws IOException {
-        SortedMap<Integer, Map<String, String>> map = new TreeMap<>();
-        String line;
-        Integer topicID = 0;
-        ObjectMapper mapper = new ObjectMapper();
-        while ((line = reader.readLine()) != null) {
-            line = line.trim();
-            JsonNode lineNode = mapper.readerFor(JsonNode.class).readTree(line);
-            Map<String, String> fields = new HashMap<>();
-            fields.put("title", lineNode.get(QUESTION_KEY).asText());
-            fields.put("answers", lineNode.get(ANSWERS_KEY).toString());
-            map.put(topicID, fields);
-            topicID += 1;
-        }
-
-        return map;
-    }
+    return map;
+  }
 }

@@ -164,8 +164,6 @@ public class GenerateReproductionDocsFromDocumentCollectionTest {
         Pattern.quote("msmarco-v2-passage.unicoil.onnx"),
         Pattern.quote("msmarco-v2-passage.splade-pp-ed.onnx"),
         Pattern.quote("msmarco-v2-passage.splade-pp-sd.onnx"),
-        Pattern.quote("msmarco-v2-passage-augmented"),
-        Pattern.quote("msmarco-v2-passage-augmented.d2q-t5"),
         Pattern.quote(""),
         Pattern.quote("msmarco-v2-doc"),
         Pattern.quote("msmarco-v2-doc.d2q-t5"),
@@ -178,8 +176,6 @@ public class GenerateReproductionDocsFromDocumentCollectionTest {
         Pattern.quote("dl21-passage.unicoil.onnx"),
         Pattern.quote("dl21-passage.splade-pp-ed.onnx"),
         Pattern.quote("dl21-passage.splade-pp-sd.onnx"),
-        Pattern.quote("dl21-passage-augmented"),
-        Pattern.quote("dl21-passage-augmented.d2q-t5"),
         Pattern.quote(""),
         Pattern.quote("dl21-doc"),
         Pattern.quote("dl21-doc.d2q-t5"),
@@ -192,8 +188,6 @@ public class GenerateReproductionDocsFromDocumentCollectionTest {
         Pattern.quote("dl22-passage.unicoil.onnx"),
         Pattern.quote("dl22-passage.splade-pp-ed.onnx"),
         Pattern.quote("dl22-passage.splade-pp-sd.onnx"),
-        Pattern.quote("dl22-passage-augmented"),
-        Pattern.quote("dl22-passage-augmented.d2q-t5"),
         Pattern.quote(""),
         Pattern.quote("dl22-doc"),
         Pattern.quote("dl22-doc.d2q-t5"),
@@ -206,8 +200,6 @@ public class GenerateReproductionDocsFromDocumentCollectionTest {
         Pattern.quote("dl23-passage.unicoil.onnx"),
         Pattern.quote("dl23-passage.splade-pp-ed.onnx"),
         Pattern.quote("dl23-passage.splade-pp-sd.onnx"),
-        Pattern.quote("dl23-passage-augmented"),
-        Pattern.quote("dl23-passage-augmented.d2q-t5"),
         Pattern.quote(""),
         Pattern.quote("dl23-doc"),
         Pattern.quote("dl23-doc.d2q-t5"),
@@ -781,7 +773,6 @@ public class GenerateReproductionDocsFromDocumentCollectionTest {
       valuesMap.put("download_corpus", download_corpus);
       valuesMap.put("index_cmds", data.generateIndexingCommand(corpus));
       valuesMap.put("ranking_cmds", data.generateRankingCommand(corpus));
-      valuesMap.put("converting_cmds", data.generateConvertingCommand(corpus));
       valuesMap.put("eval_cmds", data.generateEvalCommand(corpus));
       valuesMap.put("effectiveness", data.generateEffectiveness(corpus));
 

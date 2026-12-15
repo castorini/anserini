@@ -154,9 +154,6 @@ public class ReproduceFromDocumentCollection {
     @Option(name = "--search-pool", metaVar = "[num]", usage = "Number of ranking runs to execute in parallel.")
     public int searchPool = 4;
 
-    @Option(name = "--convert-pool", metaVar = "[num]", usage = "Number of converting runs to execute in parallel.")
-    public int convertPool = 4;
-
     @Option(name = "--dry-run", usage = "Output commands without execution.")
     public boolean dryRun = false;
 
@@ -166,7 +163,7 @@ public class ReproduceFromDocumentCollection {
 
   private static final String[] argsOrdering = new String[] {
     "--list", "--config", "--show", "--download", "--index", "--verify", "--search",
-    "--corpus-path", "--index-threads", "--search-pool", "--convert-pool", "--dry-run", "--help"};
+    "--corpus-path", "--index-threads", "--search-pool", "--dry-run", "--help"};
 
   public static void main(String[] args) throws Exception {
     LoggingBootstrap.installJulToSlf4jBridge();
@@ -330,19 +327,6 @@ public class ReproduceFromDocumentCollection {
         runCommandsInThreadPool(searchCmds, args.searchPool);
       }
 
-      JsonNode conversions = yaml.get("conversions");
-      if (conversions != null && conversions.isArray() && conversions.size() > 0) {
-        LOG.info("========== Converting ==========");
-        List<String> convertCmds = constructConvertCommands(yaml);
-        if (args.dryRun) {
-          for (String cmd : convertCmds) {
-            LOG.info(cmd);
-          }
-        } else {
-          runCommandsInThreadPool(convertCmds, args.convertPool);
-        }
-      }
-
       evaluateAndVerify(yaml, args, start);
     }
   }
@@ -479,40 +463,6 @@ public class ReproduceFromDocumentCollection {
     return cmds;
   }
 
-  private static List<String> constructConvertCommands(JsonNode yaml) {
-    List<String> cmds = new ArrayList<>();
-    JsonNode models = yaml.get("models");
-    JsonNode topics = yaml.get("topics");
-    JsonNode conversions = yaml.get("conversions");
-    if (models == null || topics == null || conversions == null) {
-      return cmds;
-    }
-    for (JsonNode model : models) {
-      for (JsonNode topic : topics) {
-        for (JsonNode conversion : conversions) {
-          String inFile = constructRunfilePath(yaml, model, topic) + conversion.get("in_file_ext").asText();
-          String outFile = constructRunfilePath(yaml, model, topic) + conversion.get("out_file_ext").asText();
-          StringBuilder cmd = new StringBuilder();
-          cmd.append(conversion.get("command").asText())
-              .append(" --index ").append(constructIndexPath(yaml))
-              .append(" --topics ").append(topic.get("id").asText())
-              .append(" --input ").append(inFile)
-              .append(" --output ").append(outFile);
-          String params = textOrNull(conversion.get("params"));
-          if (params != null && !params.isBlank()) {
-            cmd.append(" ").append(params.trim());
-          }
-          String convertParams = textOrNull(topic.get("convert_params"));
-          if (convertParams != null && !convertParams.isBlank()) {
-            cmd.append(" ").append(convertParams.trim());
-          }
-          cmds.add(cmd.toString());
-        }
-      }
-    }
-    return cmds;
-  }
-
   private static void evaluateAndVerify(JsonNode yaml, Args args, long startNanos) throws IOException, InterruptedException {
     boolean failures = false;
     boolean okish = false;
@@ -535,15 +485,6 @@ public class ReproduceFromDocumentCollection {
           String qrels = textOrNull(topic.get("qrels"));
 
           String outputPath = constructRunfilePath(yaml, model, topic);
-          JsonNode conversions = yaml.get("conversions");
-          if (conversions != null && conversions.isArray() && conversions.size() > 0) {
-            JsonNode last = conversions.get(conversions.size() - 1);
-            String ext = textOrNull(last.get("out_file_ext"));
-            if (ext != null) {
-              outputPath = outputPath + ext;
-            }
-          }
-
           String evalCmd = constructEvaluationCommand(command, params, qrels, outputPath);
 
           if (args.dryRun) {

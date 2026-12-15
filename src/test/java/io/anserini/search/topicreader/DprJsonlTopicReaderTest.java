@@ -29,7 +29,7 @@ public class DprJsonlTopicReaderTest {
 
   @Test
   public void test() throws IOException {
-    TopicReader<Integer> reader = new DprJsonlTopicReader(Paths.get("topics.dpr.wq.test.txt"));
+    TopicReader<Integer> reader = new DprJsonlTopicReader(Paths.get("topics.dpr.wq.test.jsonl"));
 
     SortedMap<Integer, Map<String, String>> topics = reader.read();
 

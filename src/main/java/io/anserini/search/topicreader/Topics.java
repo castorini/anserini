@@ -35,7 +35,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
  * A registry entry for a standard set of topics from various evaluations.
  */
 public final class Topics {
-  private static final String COMMIT_ID = "5a26fd8d1a9e8408ae9a2606e95852312f1e0062";
+  private static final String COMMIT_ID = "4f6f950ce57acc16559f83bac23c21a335e19c7a";
   public static final String URL = "https://raw.githubusercontent.com/castorini/eval/" + COMMIT_ID + "/topics/";
 
   private static final String TOPICS_URL = "https://raw.githubusercontent.com/castorini/eval/" + COMMIT_ID + "/topics.json";
