@@ -1,6 +1,16 @@
 # Anserini Dev Environment Installation for Users
 
 You'll need Java 21 and Maven 3.9+ to build Anserini.
+Before building, verify your Java and Maven versions:
+
+```bash
+java -version
+mvn -version
+```
+
+Make sure Maven is also running with Java 21, as reported by `mvn -version`.
+If it reports a different Java version, set `JAVA_HOME` to your Java 21 installation and check again.
+
 Clone our repo then build with `bin/build.sh`.
 The script is just a wrapper around Maven:
 
