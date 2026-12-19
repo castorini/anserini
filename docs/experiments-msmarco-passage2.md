@@ -401,3 +401,4 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@Dgupta3321](https://github.com/Dgupta3321) on 2026-12-12 (commit [`0a402ae`](https://github.com/castorini/anserini/commit/0a402ae611659587652da53a7146eb4d3cd21e29))
 + Results reproduced by [@parsa-ghofrani](https://github.com/parsa-ghofrani) on 2026-12-12 (commit [`aa6ed22`](https://github.com/castorini/anserini/commit/aa6ed2224a17cd8887a88af6d213efeec6af5866))
 + Results reproduced by [@wadhwashivam](https://github.com/wadhwashivam) on 2026-12-17 (commit [`d5ef4b8`](https://github.com/castorini/anserini/commit/d5ef4b80c5a481e45bef0801fedca6e4af5550bb))
++ Results reproduced by [@pooriyasafaei](https://github.com/pooriyasafaei) on 2026-12-18 (commit [`5aca3c2`](https://github.com/castorini/anserini/commit/5aca3c20074f0b8c09e07fa4e802dabc104011f5))
