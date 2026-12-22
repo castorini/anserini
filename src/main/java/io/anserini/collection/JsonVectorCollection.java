@@ -17,6 +17,9 @@
 package io.anserini.collection;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.apache.lucene.analysis.util.CharTokenizer;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -26,6 +29,8 @@ import java.nio.file.Path;
  * A JSON document collection where the user can specify directly the vector to be indexed.
  */
 public class JsonVectorCollection extends DocumentCollection<JsonVectorCollection.Document> {
+  private static final Logger LOG = LogManager.getLogger(JsonVectorCollection.class);
+
   public JsonVectorCollection(Path path) {
     this.path = path;
   }
@@ -81,6 +86,12 @@ public class JsonVectorCollection extends DocumentCollection<JsonVectorCollectio
         // where cnt is the value of the feature
         final StringBuilder sb = new StringBuilder();
         vectorNode.properties().forEach(e -> {
+          // WhitespaceAnalyzer splits longer terms, and the pieces would add to the weights of other terms.
+          if (e.getKey().length() > CharTokenizer.DEFAULT_MAX_WORD_LEN) {
+            LOG.warn("Dropping term longer than {} characters in document {}: {}",
+                CharTokenizer.DEFAULT_MAX_WORD_LEN, id(), e.getKey());
+            return;
+          }
           int cnt = e.getValue().asInt();
           for (int i = 0; i < cnt; i++) {
             sb.append(e.getKey()).append(" ");
