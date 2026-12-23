@@ -29,6 +29,7 @@ import org.apache.lucene.index.IndexWriter;
 import org.apache.lucene.index.IndexWriterConfig;
 import org.apache.lucene.store.Directory;
 import org.apache.lucene.store.FSDirectory;
+import org.apache.lucene.util.quantization.QuantizedByteVectorValues.ScalarEncoding;
 import org.kohsuke.args4j.CmdLineException;
 import org.kohsuke.args4j.CmdLineParser;
 import org.kohsuke.args4j.Option;
@@ -52,6 +53,10 @@ public final class IndexFlatDenseVectors extends AbstractIndexer {
     @Option(name = "-quantize.sqv", usage = "Quantize vectors using ScalarQuantizedVectors.")
     public boolean quantizeSQV = false;
 
+    @Option(name = "-quantize.bits", metaVar = "[num]", usage = "Bits per dimension for -quantize.sqv: 1, 2, 4, 7, or 8 (default: 8).")
+    // Null distinguishes omission (default: 8) from explicit use, which requires -quantize.sqv.
+    public Integer quantizeBits = null;
+
     @Option(name = "-docidField", metaVar = "[name]", usage = "Name of the document ID field in Parquet files.")
     public String docidField = "docid";
 
@@ -65,6 +70,16 @@ public final class IndexFlatDenseVectors extends AbstractIndexer {
   @SuppressWarnings("unchecked")
   public IndexFlatDenseVectors(Args args) {
     super(args);
+
+    if (args.quantizeBits != null && !args.quantizeSQV) {
+      throw new IllegalArgumentException("-quantize.bits requires -quantize.sqv.");
+    }
+    if (args.quantizeBits != null && args.quantizeBits != 1 && args.quantizeBits != 2
+        && args.quantizeBits != 4 && args.quantizeBits != 7 && args.quantizeBits != 8) {
+      throw new IllegalArgumentException("-quantize.bits must be one of 1, 2, 4, 7, or 8.");
+    }
+    final ScalarEncoding encoding = args.quantizeBits == null
+        ? ScalarEncoding.UNSIGNED_BYTE : ScalarEncoding.fromNumBits(args.quantizeBits);
 
     try {
       super.generatorClass = (Class<LuceneDocumentGenerator<? extends SourceDocument>>) Class.forName("io.anserini.index.generator." + args.generatorClass);
@@ -85,7 +100,7 @@ public final class IndexFlatDenseVectors extends AbstractIndexer {
             new Lucene104Codec() {
               @Override
               public KnnVectorsFormat getKnnVectorsFormatForField(String field) {
-                return new Anserini20FlatScalarQuantizedVectorsFormat();
+                return new Anserini20FlatScalarQuantizedVectorsFormat(encoding);
               }
             });
       } else {
@@ -111,6 +126,9 @@ public final class IndexFlatDenseVectors extends AbstractIndexer {
     LOG.info("IndexFlatDenseVectors settings:");
     LOG.info(" + Generator: " + args.generatorClass);
     LOG.info(" + ScalarQuantizedVectors? " + args.quantizeSQV);
+    if (args.quantizeSQV) {
+      LOG.info(" + Scalar quantization encoding: " + encoding);
+    }
     LOG.info(" + Document ID field: " + args.docidField);
     LOG.info(" + Vector field: " + args.vectorField);
     LOG.info(" + Normalize vectors? " + args.normalizeVectors);
