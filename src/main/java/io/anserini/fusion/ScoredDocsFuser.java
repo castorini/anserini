@@ -199,10 +199,12 @@ public class ScoredDocsFuser {
     List<Float> score = new ArrayList<>(); // score
     List<Integer> rank = new ArrayList<>(); // rank
     for (String query : docScores.keySet()) {
-      // for the current query, a list of all docids and scores, sorted by scores
+      // for the current query, a list of all docids and scores, sorted by scores; docScores is a HashMap, so break
+      // score ties by docid (descending, as trec_eval does) to keep the fused run independent of hash order
       List<Map.Entry<String, Float>> sortedDocScores = docScores.get(query).entrySet().stream()
         .map(entry -> Map.entry(entry.getKey(), entry.getValue().getKey()))
-        .sorted(Map.Entry.<String, Float>comparingByValue().reversed())
+        .sorted(Map.Entry.<String, Float>comparingByValue().reversed()
+            .thenComparing(Map.Entry.<String, Float>comparingByKey().reversed()))
         .limit(k != null ? k : Integer.MAX_VALUE)
         .collect(Collectors.toList());
 
