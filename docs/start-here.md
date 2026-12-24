@@ -789,3 +789,4 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@Dgupta3321](https://github.com/Dgupta3321) on 2026-12-09 (commit [`0a402ae`](https://github.com/castorini/anserini/commit/0a402ae611659587652da53a7146eb4d3cd21e29))
 + Results reproduced by [@parsa-ghofrani](https://github.com/parsa-ghofrani) on 2026-12-12 (commit [`aa6ed22`](https://github.com/castorini/anserini/commit/aa6ed2224a17cd8887a88af6d213efeec6af5866))
 + Results reproduced by [@samkaypro](https://github.com/samkaypro) on 2026-12-18 (commit [`fb81c9e`](https://github.com/castorini/anserini/commit/fb81c9e855d2120e846465c5ced70a2af83894f8))
++ Results reproduced by [@nir1r7](https://github.com/nir1r7) on 2026-12-23 (commit [`b274fa2`](https://github.com/castorini/anserini/commit/b274fa279a7a0c2e7083ec2e213953cbda56675a))
