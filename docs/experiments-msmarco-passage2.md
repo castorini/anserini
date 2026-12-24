@@ -117,7 +117,7 @@ bin/trec_eval -c -M 10 -m recip_rank \
   runs/run.msmarco-passage.dev.bge.txt
 ```
 
-You should get a score of 0.3521, which is much higher than the 0.1875 score from BM25.
+You should get a score of 0.3575, which is much higher than the 0.1875 score from BM25.
 Yes, dense retrieval outperforms BM25 on this dataset.
 
 ## Wrapping Up
