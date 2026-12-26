@@ -26,6 +26,9 @@
   </developers>
 
   <properties>
+    <!-- Use -Donnxruntime.artifactId=onnxruntime_gpu for CUDA-enabled builds. -->
+    <onnxruntime.artifactId>onnxruntime</onnxruntime.artifactId>
+    <onnxruntime.version>1.32.0</onnxruntime.version>
     <lucene.version>10.5.0</lucene.version>
     <jackson.version>2.22.1</jackson.version>
     <java.version>21</java.version>
@@ -439,8 +442,8 @@
     </dependency>
     <dependency>
       <groupId>com.microsoft.onnxruntime</groupId>
-      <artifactId>onnxruntime</artifactId>
-      <version>1.17.0</version>
+      <artifactId>${onnxruntime.artifactId}</artifactId>
+      <version>${onnxruntime.version}</version>
     </dependency>
     <dependency>
       <groupId>ai.djl.huggingface</groupId>
