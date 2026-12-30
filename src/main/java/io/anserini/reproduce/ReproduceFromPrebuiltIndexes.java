@@ -149,8 +149,7 @@ public class ReproduceFromPrebuiltIndexes {
     Set<String> uniqueIndexNames = new LinkedHashSet<>();
     for (Condition condition : config.conditions) {
       for (Topic topic : condition.topics) {
-        // Note that we don't need to reconstruct the full command here, but we do need to substitute $topics to get the actual index path.
-        String indexPath = extractIndexPath(condition.command.replace("$topics", topic.topic_key));
+        String indexPath = extractIndexPath(topic.expandCommand(condition.command));
         if (indexPath != null) {
           uniqueIndexNames.add(indexPath);
         }
@@ -238,12 +237,11 @@ public class ReproduceFromPrebuiltIndexes {
       for (Topic topic : condition.topics) {
         System.out.println("  - topic_key: " + topic.topic_key + "\n");
 
-        final String output = runsDir.resolve(String.format(Locale.ROOT, "run.%s.%s.%s.txt", configName, condition.name, topic.topic_key)).toString();
+        final String output = runsDir.resolve(String.format(Locale.ROOT, "run.%s.%s.%s.txt", configName, condition.name, topic.dataset())).toString();
 
-        String command = String.format(Locale.ROOT, "%s $fatjar %s %s", ReproductionUtils.Constants.JAVA_PREFIX, ReproductionUtils.Constants.JVM_ARGS, condition.command)
+        String command = String.format(Locale.ROOT, "%s $fatjar %s %s", ReproductionUtils.Constants.JAVA_PREFIX, ReproductionUtils.Constants.JVM_ARGS, topic.expandCommand(condition.command))
             .replace("$fatjar", guardedClasspath)
             .replace("$threads", "16")
-            .replace("$topics", topic.topic_key)
             .replace("$output", output)
             .replace("$runs_directory", runsDir.toString());
 
@@ -430,7 +428,7 @@ public class ReproduceFromPrebuiltIndexes {
         for (Map.Entry<String, Double> entry : topic.expected_scores.entrySet()) {
           String[] row = new String[] {
               condition.name,
-              topic.topic_key,
+              topic.dataset(),
               entry.getKey(),
               String.format(Locale.ROOT, "%.4f", entry.getValue())
           };
@@ -491,6 +489,10 @@ public class ReproduceFromPrebuiltIndexes {
   }
 
   public static class Topic {
+    /** Optional short name for index templates, run files, and summary labels. */
+    @JsonProperty
+    public String dataset;
+
     @JsonProperty
     public String topic_key;
 
@@ -506,6 +508,14 @@ public class ReproduceFromPrebuiltIndexes {
 
     @JsonProperty
     public Map<String, String> metric_definitions;
+
+    public String dataset() {
+      return dataset == null ? topic_key : dataset;
+    }
+
+    public String expandCommand(String template) {
+      return template.replace("$dataset", dataset()).replace("$topics", topic_key);
+    }
   }
 
 }

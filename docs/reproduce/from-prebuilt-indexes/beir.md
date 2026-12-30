@@ -96,7 +96,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-trec-covid.flat \
-    -topics beir-trec-covid \
+    -topics beir-v1.0.0-trec-covid.test \
     -output runs/run.beir.flat.trec-covid.txt \
     -bm25 \
     -removeQuery
@@ -116,7 +116,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-bioasq.flat \
-    -topics beir-bioasq \
+    -topics beir-v1.0.0-bioasq.test \
     -output runs/run.beir.flat.bioasq.txt \
     -bm25 \
     -removeQuery
@@ -136,7 +136,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-nfcorpus.flat \
-    -topics beir-nfcorpus \
+    -topics beir-v1.0.0-nfcorpus.test \
     -output runs/run.beir.flat.nfcorpus.txt \
     -bm25 \
     -removeQuery
@@ -156,7 +156,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-nq.flat \
-    -topics beir-nq \
+    -topics beir-v1.0.0-nq.test \
     -output runs/run.beir.flat.nq.txt \
     -bm25 \
     -removeQuery
@@ -176,7 +176,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-hotpotqa.flat \
-    -topics beir-hotpotqa \
+    -topics beir-v1.0.0-hotpotqa.test \
     -output runs/run.beir.flat.hotpotqa.txt \
     -bm25 \
     -removeQuery
@@ -196,7 +196,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-fiqa.flat \
-    -topics beir-fiqa \
+    -topics beir-v1.0.0-fiqa.test \
     -output runs/run.beir.flat.fiqa.txt \
     -bm25 \
     -removeQuery
@@ -216,7 +216,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-signal1m.flat \
-    -topics beir-signal1m \
+    -topics beir-v1.0.0-signal1m.test \
     -output runs/run.beir.flat.signal1m.txt \
     -bm25 \
     -removeQuery
@@ -236,7 +236,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-trec-news.flat \
-    -topics beir-trec-news \
+    -topics beir-v1.0.0-trec-news.test \
     -output runs/run.beir.flat.trec-news.txt \
     -bm25 \
     -removeQuery
@@ -256,7 +256,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-robust04.flat \
-    -topics beir-robust04 \
+    -topics beir-v1.0.0-robust04.test \
     -output runs/run.beir.flat.robust04.txt \
     -bm25 \
     -removeQuery
@@ -276,7 +276,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-arguana.flat \
-    -topics beir-arguana \
+    -topics beir-v1.0.0-arguana.test \
     -output runs/run.beir.flat.arguana.txt \
     -bm25 \
     -removeQuery
@@ -296,7 +296,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-webis-touche2020.flat \
-    -topics beir-webis-touche2020 \
+    -topics beir-v1.0.0-webis-touche2020.test \
     -output runs/run.beir.flat.webis-touche2020.txt \
     -bm25 \
     -removeQuery
@@ -316,7 +316,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-android.flat \
-    -topics beir-cqadupstack-android \
+    -topics beir-v1.0.0-cqadupstack-android.test \
     -output runs/run.beir.flat.cqadupstack-android.txt \
     -bm25 \
     -removeQuery
@@ -336,7 +336,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-english.flat \
-    -topics beir-cqadupstack-english \
+    -topics beir-v1.0.0-cqadupstack-english.test \
     -output runs/run.beir.flat.cqadupstack-english.txt \
     -bm25 \
     -removeQuery
@@ -356,7 +356,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-gaming.flat \
-    -topics beir-cqadupstack-gaming \
+    -topics beir-v1.0.0-cqadupstack-gaming.test \
     -output runs/run.beir.flat.cqadupstack-gaming.txt \
     -bm25 \
     -removeQuery
@@ -376,7 +376,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-gis.flat \
-    -topics beir-cqadupstack-gis \
+    -topics beir-v1.0.0-cqadupstack-gis.test \
     -output runs/run.beir.flat.cqadupstack-gis.txt \
     -bm25 \
     -removeQuery
@@ -396,7 +396,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-mathematica.flat \
-    -topics beir-cqadupstack-mathematica \
+    -topics beir-v1.0.0-cqadupstack-mathematica.test \
     -output runs/run.beir.flat.cqadupstack-mathematica.txt \
     -bm25 \
     -removeQuery
@@ -416,7 +416,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-physics.flat \
-    -topics beir-cqadupstack-physics \
+    -topics beir-v1.0.0-cqadupstack-physics.test \
     -output runs/run.beir.flat.cqadupstack-physics.txt \
     -bm25 \
     -removeQuery
@@ -436,7 +436,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-programmers.flat \
-    -topics beir-cqadupstack-programmers \
+    -topics beir-v1.0.0-cqadupstack-programmers.test \
     -output runs/run.beir.flat.cqadupstack-programmers.txt \
     -bm25 \
     -removeQuery
@@ -456,7 +456,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-stats.flat \
-    -topics beir-cqadupstack-stats \
+    -topics beir-v1.0.0-cqadupstack-stats.test \
     -output runs/run.beir.flat.cqadupstack-stats.txt \
     -bm25 \
     -removeQuery
@@ -476,7 +476,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-tex.flat \
-    -topics beir-cqadupstack-tex \
+    -topics beir-v1.0.0-cqadupstack-tex.test \
     -output runs/run.beir.flat.cqadupstack-tex.txt \
     -bm25 \
     -removeQuery
@@ -496,7 +496,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-unix.flat \
-    -topics beir-cqadupstack-unix \
+    -topics beir-v1.0.0-cqadupstack-unix.test \
     -output runs/run.beir.flat.cqadupstack-unix.txt \
     -bm25 \
     -removeQuery
@@ -516,7 +516,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-webmasters.flat \
-    -topics beir-cqadupstack-webmasters \
+    -topics beir-v1.0.0-cqadupstack-webmasters.test \
     -output runs/run.beir.flat.cqadupstack-webmasters.txt \
     -bm25 \
     -removeQuery
@@ -536,7 +536,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-wordpress.flat \
-    -topics beir-cqadupstack-wordpress \
+    -topics beir-v1.0.0-cqadupstack-wordpress.test \
     -output runs/run.beir.flat.cqadupstack-wordpress.txt \
     -bm25 \
     -removeQuery
@@ -556,7 +556,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-quora.flat \
-    -topics beir-quora \
+    -topics beir-v1.0.0-quora.test \
     -output runs/run.beir.flat.quora.txt \
     -bm25 \
     -removeQuery
@@ -576,7 +576,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-dbpedia-entity.flat \
-    -topics beir-dbpedia-entity \
+    -topics beir-v1.0.0-dbpedia-entity.test \
     -output runs/run.beir.flat.dbpedia-entity.txt \
     -bm25 \
     -removeQuery
@@ -596,7 +596,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-scidocs.flat \
-    -topics beir-scidocs \
+    -topics beir-v1.0.0-scidocs.test \
     -output runs/run.beir.flat.scidocs.txt \
     -bm25 \
     -removeQuery
@@ -616,7 +616,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-fever.flat \
-    -topics beir-fever \
+    -topics beir-v1.0.0-fever.test \
     -output runs/run.beir.flat.fever.txt \
     -bm25 \
     -removeQuery
@@ -636,7 +636,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-climate-fever.flat \
-    -topics beir-climate-fever \
+    -topics beir-v1.0.0-climate-fever.test \
     -output runs/run.beir.flat.climate-fever.txt \
     -bm25 \
     -removeQuery
@@ -656,7 +656,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-scifact.flat \
-    -topics beir-scifact \
+    -topics beir-v1.0.0-scifact.test \
     -output runs/run.beir.flat.scifact.txt \
     -bm25 \
     -removeQuery
@@ -672,7 +672,7 @@ java -cp $fatjar trec_eval -c -m ndcg_cut.10 beir-v1.0.0-scifact.test runs/run.b
 
 ### 2. BM25, multifield bag-of-words baseline
 
-**Config**: [`beir.yaml`](../../../src/main/resources/reproduce/from-prebuilt-indexes/configs/beir.yaml#L181)
+**Config**: [`beir.yaml`](../../../src/main/resources/reproduce/from-prebuilt-indexes/configs/beir.yaml#L210)
 
 #### trec-covid
 
@@ -682,7 +682,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-trec-covid.multifield \
-    -topics beir-trec-covid \
+    -topics beir-v1.0.0-trec-covid.test \
     -output runs/run.beir.multifield.trec-covid.txt \
     -bm25 \
     -removeQuery \
@@ -704,7 +704,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-bioasq.multifield \
-    -topics beir-bioasq \
+    -topics beir-v1.0.0-bioasq.test \
     -output runs/run.beir.multifield.bioasq.txt \
     -bm25 \
     -removeQuery \
@@ -726,7 +726,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-nfcorpus.multifield \
-    -topics beir-nfcorpus \
+    -topics beir-v1.0.0-nfcorpus.test \
     -output runs/run.beir.multifield.nfcorpus.txt \
     -bm25 \
     -removeQuery \
@@ -748,7 +748,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-nq.multifield \
-    -topics beir-nq \
+    -topics beir-v1.0.0-nq.test \
     -output runs/run.beir.multifield.nq.txt \
     -bm25 \
     -removeQuery \
@@ -770,7 +770,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-hotpotqa.multifield \
-    -topics beir-hotpotqa \
+    -topics beir-v1.0.0-hotpotqa.test \
     -output runs/run.beir.multifield.hotpotqa.txt \
     -bm25 \
     -removeQuery \
@@ -792,7 +792,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-fiqa.multifield \
-    -topics beir-fiqa \
+    -topics beir-v1.0.0-fiqa.test \
     -output runs/run.beir.multifield.fiqa.txt \
     -bm25 \
     -removeQuery \
@@ -814,7 +814,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-signal1m.multifield \
-    -topics beir-signal1m \
+    -topics beir-v1.0.0-signal1m.test \
     -output runs/run.beir.multifield.signal1m.txt \
     -bm25 \
     -removeQuery \
@@ -836,7 +836,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-trec-news.multifield \
-    -topics beir-trec-news \
+    -topics beir-v1.0.0-trec-news.test \
     -output runs/run.beir.multifield.trec-news.txt \
     -bm25 \
     -removeQuery \
@@ -858,7 +858,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-robust04.multifield \
-    -topics beir-robust04 \
+    -topics beir-v1.0.0-robust04.test \
     -output runs/run.beir.multifield.robust04.txt \
     -bm25 \
     -removeQuery \
@@ -880,7 +880,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-arguana.multifield \
-    -topics beir-arguana \
+    -topics beir-v1.0.0-arguana.test \
     -output runs/run.beir.multifield.arguana.txt \
     -bm25 \
     -removeQuery \
@@ -902,7 +902,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-webis-touche2020.multifield \
-    -topics beir-webis-touche2020 \
+    -topics beir-v1.0.0-webis-touche2020.test \
     -output runs/run.beir.multifield.webis-touche2020.txt \
     -bm25 \
     -removeQuery \
@@ -924,7 +924,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-android.multifield \
-    -topics beir-cqadupstack-android \
+    -topics beir-v1.0.0-cqadupstack-android.test \
     -output runs/run.beir.multifield.cqadupstack-android.txt \
     -bm25 \
     -removeQuery \
@@ -946,7 +946,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-english.multifield \
-    -topics beir-cqadupstack-english \
+    -topics beir-v1.0.0-cqadupstack-english.test \
     -output runs/run.beir.multifield.cqadupstack-english.txt \
     -bm25 \
     -removeQuery \
@@ -968,7 +968,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-gaming.multifield \
-    -topics beir-cqadupstack-gaming \
+    -topics beir-v1.0.0-cqadupstack-gaming.test \
     -output runs/run.beir.multifield.cqadupstack-gaming.txt \
     -bm25 \
     -removeQuery \
@@ -990,7 +990,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-gis.multifield \
-    -topics beir-cqadupstack-gis \
+    -topics beir-v1.0.0-cqadupstack-gis.test \
     -output runs/run.beir.multifield.cqadupstack-gis.txt \
     -bm25 \
     -removeQuery \
@@ -1012,7 +1012,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-mathematica.multifield \
-    -topics beir-cqadupstack-mathematica \
+    -topics beir-v1.0.0-cqadupstack-mathematica.test \
     -output runs/run.beir.multifield.cqadupstack-mathematica.txt \
     -bm25 \
     -removeQuery \
@@ -1034,7 +1034,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-physics.multifield \
-    -topics beir-cqadupstack-physics \
+    -topics beir-v1.0.0-cqadupstack-physics.test \
     -output runs/run.beir.multifield.cqadupstack-physics.txt \
     -bm25 \
     -removeQuery \
@@ -1056,7 +1056,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-programmers.multifield \
-    -topics beir-cqadupstack-programmers \
+    -topics beir-v1.0.0-cqadupstack-programmers.test \
     -output runs/run.beir.multifield.cqadupstack-programmers.txt \
     -bm25 \
     -removeQuery \
@@ -1078,7 +1078,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-stats.multifield \
-    -topics beir-cqadupstack-stats \
+    -topics beir-v1.0.0-cqadupstack-stats.test \
     -output runs/run.beir.multifield.cqadupstack-stats.txt \
     -bm25 \
     -removeQuery \
@@ -1100,7 +1100,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-tex.multifield \
-    -topics beir-cqadupstack-tex \
+    -topics beir-v1.0.0-cqadupstack-tex.test \
     -output runs/run.beir.multifield.cqadupstack-tex.txt \
     -bm25 \
     -removeQuery \
@@ -1122,7 +1122,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-unix.multifield \
-    -topics beir-cqadupstack-unix \
+    -topics beir-v1.0.0-cqadupstack-unix.test \
     -output runs/run.beir.multifield.cqadupstack-unix.txt \
     -bm25 \
     -removeQuery \
@@ -1144,7 +1144,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-webmasters.multifield \
-    -topics beir-cqadupstack-webmasters \
+    -topics beir-v1.0.0-cqadupstack-webmasters.test \
     -output runs/run.beir.multifield.cqadupstack-webmasters.txt \
     -bm25 \
     -removeQuery \
@@ -1166,7 +1166,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-wordpress.multifield \
-    -topics beir-cqadupstack-wordpress \
+    -topics beir-v1.0.0-cqadupstack-wordpress.test \
     -output runs/run.beir.multifield.cqadupstack-wordpress.txt \
     -bm25 \
     -removeQuery \
@@ -1188,7 +1188,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-quora.multifield \
-    -topics beir-quora \
+    -topics beir-v1.0.0-quora.test \
     -output runs/run.beir.multifield.quora.txt \
     -bm25 \
     -removeQuery \
@@ -1210,7 +1210,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-dbpedia-entity.multifield \
-    -topics beir-dbpedia-entity \
+    -topics beir-v1.0.0-dbpedia-entity.test \
     -output runs/run.beir.multifield.dbpedia-entity.txt \
     -bm25 \
     -removeQuery \
@@ -1232,7 +1232,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-scidocs.multifield \
-    -topics beir-scidocs \
+    -topics beir-v1.0.0-scidocs.test \
     -output runs/run.beir.multifield.scidocs.txt \
     -bm25 \
     -removeQuery \
@@ -1254,7 +1254,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-fever.multifield \
-    -topics beir-fever \
+    -topics beir-v1.0.0-fever.test \
     -output runs/run.beir.multifield.fever.txt \
     -bm25 \
     -removeQuery \
@@ -1276,7 +1276,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-climate-fever.multifield \
-    -topics beir-climate-fever \
+    -topics beir-v1.0.0-climate-fever.test \
     -output runs/run.beir.multifield.climate-fever.txt \
     -bm25 \
     -removeQuery \
@@ -1298,7 +1298,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-scifact.multifield \
-    -topics beir-scifact \
+    -topics beir-v1.0.0-scifact.test \
     -output runs/run.beir.multifield.scifact.txt \
     -bm25 \
     -removeQuery \
@@ -1316,7 +1316,7 @@ java -cp $fatjar trec_eval -c -m ndcg_cut.10 beir-v1.0.0-scifact.test runs/run.b
 
 ### 3. SPLADE-v3 (ONNX)
 
-**Config**: [`beir.yaml`](../../../src/main/resources/reproduce/from-prebuilt-indexes/configs/beir.yaml#L360)
+**Config**: [`beir.yaml`](../../../src/main/resources/reproduce/from-prebuilt-indexes/configs/beir.yaml#L418)
 
 #### trec-covid
 
@@ -1326,7 +1326,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-trec-covid.splade-v3 \
-    -topics beir-trec-covid \
+    -topics beir-v1.0.0-trec-covid.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.trec-covid.txt \
     -impact \
@@ -1348,7 +1348,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-bioasq.splade-v3 \
-    -topics beir-bioasq \
+    -topics beir-v1.0.0-bioasq.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.bioasq.txt \
     -impact \
@@ -1370,7 +1370,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-nfcorpus.splade-v3 \
-    -topics beir-nfcorpus \
+    -topics beir-v1.0.0-nfcorpus.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.nfcorpus.txt \
     -impact \
@@ -1392,7 +1392,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-nq.splade-v3 \
-    -topics beir-nq \
+    -topics beir-v1.0.0-nq.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.nq.txt \
     -impact \
@@ -1414,7 +1414,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-hotpotqa.splade-v3 \
-    -topics beir-hotpotqa \
+    -topics beir-v1.0.0-hotpotqa.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.hotpotqa.txt \
     -impact \
@@ -1436,7 +1436,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-fiqa.splade-v3 \
-    -topics beir-fiqa \
+    -topics beir-v1.0.0-fiqa.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.fiqa.txt \
     -impact \
@@ -1458,7 +1458,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-signal1m.splade-v3 \
-    -topics beir-signal1m \
+    -topics beir-v1.0.0-signal1m.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.signal1m.txt \
     -impact \
@@ -1480,7 +1480,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-trec-news.splade-v3 \
-    -topics beir-trec-news \
+    -topics beir-v1.0.0-trec-news.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.trec-news.txt \
     -impact \
@@ -1502,7 +1502,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-robust04.splade-v3 \
-    -topics beir-robust04 \
+    -topics beir-v1.0.0-robust04.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.robust04.txt \
     -impact \
@@ -1524,7 +1524,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-arguana.splade-v3 \
-    -topics beir-arguana \
+    -topics beir-v1.0.0-arguana.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.arguana.txt \
     -impact \
@@ -1546,7 +1546,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-webis-touche2020.splade-v3 \
-    -topics beir-webis-touche2020 \
+    -topics beir-v1.0.0-webis-touche2020.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.webis-touche2020.txt \
     -impact \
@@ -1568,7 +1568,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-android.splade-v3 \
-    -topics beir-cqadupstack-android \
+    -topics beir-v1.0.0-cqadupstack-android.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.cqadupstack-android.txt \
     -impact \
@@ -1590,7 +1590,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-english.splade-v3 \
-    -topics beir-cqadupstack-english \
+    -topics beir-v1.0.0-cqadupstack-english.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.cqadupstack-english.txt \
     -impact \
@@ -1612,7 +1612,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-gaming.splade-v3 \
-    -topics beir-cqadupstack-gaming \
+    -topics beir-v1.0.0-cqadupstack-gaming.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.cqadupstack-gaming.txt \
     -impact \
@@ -1634,7 +1634,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-gis.splade-v3 \
-    -topics beir-cqadupstack-gis \
+    -topics beir-v1.0.0-cqadupstack-gis.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.cqadupstack-gis.txt \
     -impact \
@@ -1656,7 +1656,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-mathematica.splade-v3 \
-    -topics beir-cqadupstack-mathematica \
+    -topics beir-v1.0.0-cqadupstack-mathematica.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.cqadupstack-mathematica.txt \
     -impact \
@@ -1678,7 +1678,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-physics.splade-v3 \
-    -topics beir-cqadupstack-physics \
+    -topics beir-v1.0.0-cqadupstack-physics.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.cqadupstack-physics.txt \
     -impact \
@@ -1700,7 +1700,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-programmers.splade-v3 \
-    -topics beir-cqadupstack-programmers \
+    -topics beir-v1.0.0-cqadupstack-programmers.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.cqadupstack-programmers.txt \
     -impact \
@@ -1722,7 +1722,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-stats.splade-v3 \
-    -topics beir-cqadupstack-stats \
+    -topics beir-v1.0.0-cqadupstack-stats.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.cqadupstack-stats.txt \
     -impact \
@@ -1744,7 +1744,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-tex.splade-v3 \
-    -topics beir-cqadupstack-tex \
+    -topics beir-v1.0.0-cqadupstack-tex.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.cqadupstack-tex.txt \
     -impact \
@@ -1766,7 +1766,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-unix.splade-v3 \
-    -topics beir-cqadupstack-unix \
+    -topics beir-v1.0.0-cqadupstack-unix.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.cqadupstack-unix.txt \
     -impact \
@@ -1788,7 +1788,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-webmasters.splade-v3 \
-    -topics beir-cqadupstack-webmasters \
+    -topics beir-v1.0.0-cqadupstack-webmasters.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.cqadupstack-webmasters.txt \
     -impact \
@@ -1810,7 +1810,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-wordpress.splade-v3 \
-    -topics beir-cqadupstack-wordpress \
+    -topics beir-v1.0.0-cqadupstack-wordpress.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.cqadupstack-wordpress.txt \
     -impact \
@@ -1832,7 +1832,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-quora.splade-v3 \
-    -topics beir-quora \
+    -topics beir-v1.0.0-quora.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.quora.txt \
     -impact \
@@ -1854,7 +1854,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-dbpedia-entity.splade-v3 \
-    -topics beir-dbpedia-entity \
+    -topics beir-v1.0.0-dbpedia-entity.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.dbpedia-entity.txt \
     -impact \
@@ -1876,7 +1876,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-scidocs.splade-v3 \
-    -topics beir-scidocs \
+    -topics beir-v1.0.0-scidocs.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.scidocs.txt \
     -impact \
@@ -1898,7 +1898,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-fever.splade-v3 \
-    -topics beir-fever \
+    -topics beir-v1.0.0-fever.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.fever.txt \
     -impact \
@@ -1920,7 +1920,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-climate-fever.splade-v3 \
-    -topics beir-climate-fever \
+    -topics beir-v1.0.0-climate-fever.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.climate-fever.txt \
     -impact \
@@ -1942,7 +1942,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-scifact.splade-v3 \
-    -topics beir-scifact \
+    -topics beir-v1.0.0-scifact.test \
     -encoder SpladeV3 \
     -output runs/run.beir.splade-v3.onnx.scifact.txt \
     -impact \
@@ -1960,7 +1960,7 @@ java -cp $fatjar trec_eval -c -m ndcg_cut.10 beir-v1.0.0-scifact.test runs/run.b
 
 ### 4. SlideOn (ONNX), d512/q64, scale 100
 
-**Config**: [`beir.yaml`](../../../src/main/resources/reproduce/from-prebuilt-indexes/configs/beir.yaml#L539)
+**Config**: [`beir.yaml`](../../../src/main/resources/reproduce/from-prebuilt-indexes/configs/beir.yaml#L626)
 
 #### trec-covid
 
@@ -1970,7 +1970,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-trec-covid.slideon \
-    -topics beir-trec-covid \
+    -topics beir-v1.0.0-trec-covid.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.trec-covid.txt \
     -impact \
@@ -1993,7 +1993,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-bioasq.slideon \
-    -topics beir-bioasq \
+    -topics beir-v1.0.0-bioasq.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.bioasq.txt \
     -impact \
@@ -2016,7 +2016,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-nfcorpus.slideon \
-    -topics beir-nfcorpus \
+    -topics beir-v1.0.0-nfcorpus.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.nfcorpus.txt \
     -impact \
@@ -2039,7 +2039,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-nq.slideon \
-    -topics beir-nq \
+    -topics beir-v1.0.0-nq.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.nq.txt \
     -impact \
@@ -2062,7 +2062,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-hotpotqa.slideon \
-    -topics beir-hotpotqa \
+    -topics beir-v1.0.0-hotpotqa.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.hotpotqa.txt \
     -impact \
@@ -2085,7 +2085,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-fiqa.slideon \
-    -topics beir-fiqa \
+    -topics beir-v1.0.0-fiqa.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.fiqa.txt \
     -impact \
@@ -2108,7 +2108,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-signal1m.slideon \
-    -topics beir-signal1m \
+    -topics beir-v1.0.0-signal1m.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.signal1m.txt \
     -impact \
@@ -2131,7 +2131,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-trec-news.slideon \
-    -topics beir-trec-news \
+    -topics beir-v1.0.0-trec-news.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.trec-news.txt \
     -impact \
@@ -2154,7 +2154,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-robust04.slideon \
-    -topics beir-robust04 \
+    -topics beir-v1.0.0-robust04.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.robust04.txt \
     -impact \
@@ -2177,7 +2177,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-arguana.slideon \
-    -topics beir-arguana \
+    -topics beir-v1.0.0-arguana.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.arguana.txt \
     -impact \
@@ -2200,7 +2200,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-webis-touche2020.slideon \
-    -topics beir-webis-touche2020 \
+    -topics beir-v1.0.0-webis-touche2020.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.webis-touche2020.txt \
     -impact \
@@ -2223,7 +2223,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-android.slideon \
-    -topics beir-cqadupstack-android \
+    -topics beir-v1.0.0-cqadupstack-android.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.cqadupstack-android.txt \
     -impact \
@@ -2246,7 +2246,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-english.slideon \
-    -topics beir-cqadupstack-english \
+    -topics beir-v1.0.0-cqadupstack-english.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.cqadupstack-english.txt \
     -impact \
@@ -2269,7 +2269,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-gaming.slideon \
-    -topics beir-cqadupstack-gaming \
+    -topics beir-v1.0.0-cqadupstack-gaming.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.cqadupstack-gaming.txt \
     -impact \
@@ -2292,7 +2292,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-gis.slideon \
-    -topics beir-cqadupstack-gis \
+    -topics beir-v1.0.0-cqadupstack-gis.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.cqadupstack-gis.txt \
     -impact \
@@ -2315,7 +2315,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-mathematica.slideon \
-    -topics beir-cqadupstack-mathematica \
+    -topics beir-v1.0.0-cqadupstack-mathematica.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.cqadupstack-mathematica.txt \
     -impact \
@@ -2338,7 +2338,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-physics.slideon \
-    -topics beir-cqadupstack-physics \
+    -topics beir-v1.0.0-cqadupstack-physics.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.cqadupstack-physics.txt \
     -impact \
@@ -2361,7 +2361,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-programmers.slideon \
-    -topics beir-cqadupstack-programmers \
+    -topics beir-v1.0.0-cqadupstack-programmers.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.cqadupstack-programmers.txt \
     -impact \
@@ -2384,7 +2384,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-stats.slideon \
-    -topics beir-cqadupstack-stats \
+    -topics beir-v1.0.0-cqadupstack-stats.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.cqadupstack-stats.txt \
     -impact \
@@ -2407,7 +2407,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-tex.slideon \
-    -topics beir-cqadupstack-tex \
+    -topics beir-v1.0.0-cqadupstack-tex.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.cqadupstack-tex.txt \
     -impact \
@@ -2430,7 +2430,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-unix.slideon \
-    -topics beir-cqadupstack-unix \
+    -topics beir-v1.0.0-cqadupstack-unix.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.cqadupstack-unix.txt \
     -impact \
@@ -2453,7 +2453,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-webmasters.slideon \
-    -topics beir-cqadupstack-webmasters \
+    -topics beir-v1.0.0-cqadupstack-webmasters.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.cqadupstack-webmasters.txt \
     -impact \
@@ -2476,7 +2476,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-wordpress.slideon \
-    -topics beir-cqadupstack-wordpress \
+    -topics beir-v1.0.0-cqadupstack-wordpress.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.cqadupstack-wordpress.txt \
     -impact \
@@ -2499,7 +2499,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-quora.slideon \
-    -topics beir-quora \
+    -topics beir-v1.0.0-quora.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.quora.txt \
     -impact \
@@ -2522,7 +2522,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-dbpedia-entity.slideon \
-    -topics beir-dbpedia-entity \
+    -topics beir-v1.0.0-dbpedia-entity.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.dbpedia-entity.txt \
     -impact \
@@ -2545,7 +2545,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-scidocs.slideon \
-    -topics beir-scidocs \
+    -topics beir-v1.0.0-scidocs.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.scidocs.txt \
     -impact \
@@ -2568,7 +2568,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-fever.slideon \
-    -topics beir-fever \
+    -topics beir-v1.0.0-fever.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.fever.txt \
     -impact \
@@ -2591,7 +2591,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-climate-fever.slideon \
-    -topics beir-climate-fever \
+    -topics beir-v1.0.0-climate-fever.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.climate-fever.txt \
     -impact \
@@ -2614,7 +2614,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchCollection \
     -threads 16 \
     -index beir-v1.0.0-scifact.slideon \
-    -topics beir-scifact \
+    -topics beir-v1.0.0-scifact.test \
     -encoder SlideOn \
     -output runs/run.beir.slideon.onnx.scifact.txt \
     -impact \
@@ -2633,7 +2633,7 @@ java -cp $fatjar trec_eval -c -m ndcg_cut.10 beir-v1.0.0-scifact.test runs/run.b
 
 ### 5. bge-base-en-v1.5 w/ flat indexes (ONNX)
 
-**Config**: [`beir.yaml`](../../../src/main/resources/reproduce/from-prebuilt-indexes/configs/beir.yaml#L718)
+**Config**: [`beir.yaml`](../../../src/main/resources/reproduce/from-prebuilt-indexes/configs/beir.yaml#L834)
 
 #### trec-covid
 
@@ -2643,7 +2643,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-trec-covid.bge-base-en-v1.5.flat \
-    -topics beir-trec-covid \
+    -topics beir-v1.0.0-trec-covid.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.trec-covid.txt \
     -removeQuery
@@ -2663,7 +2663,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-bioasq.bge-base-en-v1.5.flat \
-    -topics beir-bioasq \
+    -topics beir-v1.0.0-bioasq.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.bioasq.txt \
     -removeQuery
@@ -2683,7 +2683,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-nfcorpus.bge-base-en-v1.5.flat \
-    -topics beir-nfcorpus \
+    -topics beir-v1.0.0-nfcorpus.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.nfcorpus.txt \
     -removeQuery
@@ -2703,7 +2703,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-nq.bge-base-en-v1.5.flat \
-    -topics beir-nq \
+    -topics beir-v1.0.0-nq.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.nq.txt \
     -removeQuery
@@ -2723,7 +2723,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-hotpotqa.bge-base-en-v1.5.flat \
-    -topics beir-hotpotqa \
+    -topics beir-v1.0.0-hotpotqa.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.hotpotqa.txt \
     -removeQuery
@@ -2743,7 +2743,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-fiqa.bge-base-en-v1.5.flat \
-    -topics beir-fiqa \
+    -topics beir-v1.0.0-fiqa.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.fiqa.txt \
     -removeQuery
@@ -2763,7 +2763,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-signal1m.bge-base-en-v1.5.flat \
-    -topics beir-signal1m \
+    -topics beir-v1.0.0-signal1m.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.signal1m.txt \
     -removeQuery
@@ -2783,7 +2783,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-trec-news.bge-base-en-v1.5.flat \
-    -topics beir-trec-news \
+    -topics beir-v1.0.0-trec-news.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.trec-news.txt \
     -removeQuery
@@ -2803,7 +2803,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-robust04.bge-base-en-v1.5.flat \
-    -topics beir-robust04 \
+    -topics beir-v1.0.0-robust04.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.robust04.txt \
     -removeQuery
@@ -2823,7 +2823,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-arguana.bge-base-en-v1.5.flat \
-    -topics beir-arguana \
+    -topics beir-v1.0.0-arguana.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.arguana.txt \
     -removeQuery
@@ -2843,7 +2843,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-webis-touche2020.bge-base-en-v1.5.flat \
-    -topics beir-webis-touche2020 \
+    -topics beir-v1.0.0-webis-touche2020.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.webis-touche2020.txt \
     -removeQuery
@@ -2863,7 +2863,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-android.bge-base-en-v1.5.flat \
-    -topics beir-cqadupstack-android \
+    -topics beir-v1.0.0-cqadupstack-android.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.cqadupstack-android.txt \
     -removeQuery
@@ -2883,7 +2883,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-english.bge-base-en-v1.5.flat \
-    -topics beir-cqadupstack-english \
+    -topics beir-v1.0.0-cqadupstack-english.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.cqadupstack-english.txt \
     -removeQuery
@@ -2903,7 +2903,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-gaming.bge-base-en-v1.5.flat \
-    -topics beir-cqadupstack-gaming \
+    -topics beir-v1.0.0-cqadupstack-gaming.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.cqadupstack-gaming.txt \
     -removeQuery
@@ -2923,7 +2923,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-gis.bge-base-en-v1.5.flat \
-    -topics beir-cqadupstack-gis \
+    -topics beir-v1.0.0-cqadupstack-gis.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.cqadupstack-gis.txt \
     -removeQuery
@@ -2943,7 +2943,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-mathematica.bge-base-en-v1.5.flat \
-    -topics beir-cqadupstack-mathematica \
+    -topics beir-v1.0.0-cqadupstack-mathematica.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.cqadupstack-mathematica.txt \
     -removeQuery
@@ -2963,7 +2963,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-physics.bge-base-en-v1.5.flat \
-    -topics beir-cqadupstack-physics \
+    -topics beir-v1.0.0-cqadupstack-physics.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.cqadupstack-physics.txt \
     -removeQuery
@@ -2983,7 +2983,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-programmers.bge-base-en-v1.5.flat \
-    -topics beir-cqadupstack-programmers \
+    -topics beir-v1.0.0-cqadupstack-programmers.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.cqadupstack-programmers.txt \
     -removeQuery
@@ -3003,7 +3003,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-stats.bge-base-en-v1.5.flat \
-    -topics beir-cqadupstack-stats \
+    -topics beir-v1.0.0-cqadupstack-stats.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.cqadupstack-stats.txt \
     -removeQuery
@@ -3023,7 +3023,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-tex.bge-base-en-v1.5.flat \
-    -topics beir-cqadupstack-tex \
+    -topics beir-v1.0.0-cqadupstack-tex.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.cqadupstack-tex.txt \
     -removeQuery
@@ -3043,7 +3043,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-unix.bge-base-en-v1.5.flat \
-    -topics beir-cqadupstack-unix \
+    -topics beir-v1.0.0-cqadupstack-unix.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.cqadupstack-unix.txt \
     -removeQuery
@@ -3063,7 +3063,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-webmasters.bge-base-en-v1.5.flat \
-    -topics beir-cqadupstack-webmasters \
+    -topics beir-v1.0.0-cqadupstack-webmasters.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.cqadupstack-webmasters.txt \
     -removeQuery
@@ -3083,7 +3083,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-cqadupstack-wordpress.bge-base-en-v1.5.flat \
-    -topics beir-cqadupstack-wordpress \
+    -topics beir-v1.0.0-cqadupstack-wordpress.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.cqadupstack-wordpress.txt \
     -removeQuery
@@ -3103,7 +3103,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-quora.bge-base-en-v1.5.flat \
-    -topics beir-quora \
+    -topics beir-v1.0.0-quora.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.quora.txt \
     -removeQuery
@@ -3123,7 +3123,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-dbpedia-entity.bge-base-en-v1.5.flat \
-    -topics beir-dbpedia-entity \
+    -topics beir-v1.0.0-dbpedia-entity.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.dbpedia-entity.txt \
     -removeQuery
@@ -3143,7 +3143,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-scidocs.bge-base-en-v1.5.flat \
-    -topics beir-scidocs \
+    -topics beir-v1.0.0-scidocs.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.scidocs.txt \
     -removeQuery
@@ -3163,7 +3163,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-fever.bge-base-en-v1.5.flat \
-    -topics beir-fever \
+    -topics beir-v1.0.0-fever.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.fever.txt \
     -removeQuery
@@ -3183,7 +3183,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-climate-fever.bge-base-en-v1.5.flat \
-    -topics beir-climate-fever \
+    -topics beir-v1.0.0-climate-fever.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.climate-fever.txt \
     -removeQuery
@@ -3203,7 +3203,7 @@ Retrieval command:
 java -cp $fatjar $jvm_args io.anserini.search.SearchFlatDenseVectors \
     -threads 16 \
     -index beir-v1.0.0-scifact.bge-base-en-v1.5.flat \
-    -topics beir-scifact \
+    -topics beir-v1.0.0-scifact.test \
     -encoder BgeBaseEn15 \
     -output runs/run.beir.bge-base-en-v1.5.flat.onnx.scifact.txt \
     -removeQuery
@@ -3219,7 +3219,7 @@ java -cp $fatjar trec_eval -c -m ndcg_cut.10 beir-v1.0.0-scifact.test runs/run.b
 
 ### 6. Fusion: RRF (BM25 + BGE)
 
-**Config**: [`beir.yaml`](../../../src/main/resources/reproduce/from-prebuilt-indexes/configs/beir.yaml#L897)
+**Config**: [`beir.yaml`](../../../src/main/resources/reproduce/from-prebuilt-indexes/configs/beir.yaml#L1042)
 
 #### trec-covid
 
@@ -3834,7 +3834,7 @@ java -cp $fatjar trec_eval -c -m ndcg_cut.10 beir-v1.0.0-scifact.test runs/run.b
 
 ### 7. Fusion: Average (BM25 + BGE) with normalization
 
-**Config**: [`beir.yaml`](../../../src/main/resources/reproduce/from-prebuilt-indexes/configs/beir.yaml#L1076)
+**Config**: [`beir.yaml`](../../../src/main/resources/reproduce/from-prebuilt-indexes/configs/beir.yaml#L1250)
 
 #### trec-covid
 
