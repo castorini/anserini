@@ -799,3 +799,4 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@hosein-fanai](https://github.com/hosein-fanai) on 2026-12-23 (commit [`b274fa2`](https://github.com/castorini/anserini/commit/b274fa279a7a0c2e7083ec2e213953cbda56675a))
 + Results reproduced by [@Med-NCoding](https://github.com/Med-NCoding) on 2026-12-24 (commit [`b274fa2`](https://github.com/castorini/anserini/commit/b274fa279a7a0c2e7083ec2e213953cbda56675a))
 + Results reproduced by [@David-mXu](https://github.com/David-mXu) on 2026-12-28 (commit [`b274fa2`](https://github.com/castorini/anserini/commit/b274fa279a7a0c2e7083ec2e213953cbda56675a))
++ Results reproduced by [@amitkuma-1234](https://github.com/amitkuma-1234) on 2026-12-29 (commit [`2e300bd`](https://github.com/castorini/anserini/commit/2e300bdb74e8fced2aff742a82620184a9270c02))
