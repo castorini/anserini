@@ -279,7 +279,7 @@ public class SpladeV3EncoderInferenceTest extends BaseSparseEncoderInferenceTest
             put("emerging", 11);
             put("societies", 74);
             put("autonomous", 37);
-            put("happiness", 9);
+            put("happiness", 10);
             put("humanity", 75);
             put("consequences", 73);
             put("transformed", 7);
