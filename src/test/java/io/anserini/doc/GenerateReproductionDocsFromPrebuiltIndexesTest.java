@@ -78,14 +78,11 @@ public class GenerateReproductionDocsFromPrebuiltIndexesTest {
     return String.join(" \\\n", lines);
   }
 
-  private static String buildCommand(String runTag, String conditionName, String commandTemplate, String topicKey) {
-    String command = formatCommand("$fatjar", "$jvm_args", commandTemplate)
+  private static String buildCommand(String runTag, String conditionName, String commandTemplate, Topic topic) {
+    return formatCommand("$fatjar", "$jvm_args", topic.expandCommand(commandTemplate))
         .replace("$threads", "16")
-        .replace("$topics", topicKey)
-        .replace("$output", runOutputPath(runTag, conditionName, topicKey))
+        .replace("$output", runOutputPath(runTag, conditionName, topic.dataset()))
         .replace("$runs_directory", ReproductionUtils.Constants.DEFAULT_RUNS_DIRECTORY);
-
-    return command;
   }
 
   private static String buildEvalCommands(String runTag, String conditionName, Topic topic) {
@@ -94,7 +91,7 @@ public class GenerateReproductionDocsFromPrebuiltIndexesTest {
       String command = "java -cp $fatjar trec_eval $metric $evalKey $output"
           .replace("$metric", topic.metric_definitions.get(entry.getKey()))
           .replace("$evalKey", topic.eval_key)
-          .replace("$output", runOutputPath(runTag, conditionName, topic.topic_key));
+          .replace("$output", runOutputPath(runTag, conditionName, topic.dataset()));
 
       if (builder.length() > 0) {
         builder.append("\n");
@@ -218,7 +215,7 @@ public class GenerateReproductionDocsFromPrebuiltIndexesTest {
     double[] sums = new double[config.conditions.size()];
     int[] counts = new int[config.conditions.size()];
     for (Topic topic : topics) {
-      summary.append(String.format("| %s", topic.topic_key));
+      summary.append(String.format("| %s", topic.dataset()));
       for (int i = 0; i < config.conditions.size(); i++) {
         Condition condition = config.conditions.get(i);
         Double score = null;
@@ -266,7 +263,7 @@ public class GenerateReproductionDocsFromPrebuiltIndexesTest {
       for (Topic topic : condition.topics) {
         command.append(String.format("#### %s\n\n", topicHeading.apply(topic, condition)));
         command.append("Retrieval command:\n\n");
-        command.append(String.format("```bash\n%s\n```\n\n", buildCommand(context.runTag(), condition.name, condition.command, topic.topic_key)));
+        command.append(String.format("```bash\n%s\n```\n\n", buildCommand(context.runTag(), condition.name, condition.command, topic)));
         command.append("Evaluation commands:\n\n");
         command.append(String.format("```bash\n%s\n```\n\n", buildEvalCommands(context.runTag(), condition.name, topic)));
       }
@@ -377,15 +374,15 @@ public class GenerateReproductionDocsFromPrebuiltIndexesTest {
   public void generateBeirReport() throws Exception {
     ReportContext context = loadReportContext("beir.yaml");
     List<Topic> topics = context.config().conditions.get(0).topics;
-    List<Topic> otherDomains = topics.stream().filter(t -> !t.topic_key.startsWith("cqadupstack-")).toList();
-    List<Topic> cqadupstack = topics.stream().filter(t -> t.topic_key.startsWith("cqadupstack-")).toList();
+    List<Topic> otherDomains = topics.stream().filter(t -> !t.dataset().startsWith("cqadupstack-")).toList();
+    List<Topic> cqadupstack = topics.stream().filter(t -> t.dataset().startsWith("cqadupstack-")).toList();
 
     String summary = "### Other domains\n\n"
         + buildSummaryInColumns(context.config(), "nDCG@10", otherDomains, true) + "\n\n"
         + "### CQADupStack domains\n\n"
         + buildSummaryInColumns(context.config(), "nDCG@10", cqadupstack, true);
 
-    writeReport(context, summary, buildCommandSections(context, (topic, condition) -> topic.topic_key));
+    writeReport(context, summary, buildCommandSections(context, (topic, condition) -> topic.dataset()));
   }
 
   @Test

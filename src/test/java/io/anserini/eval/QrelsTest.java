@@ -47,6 +47,19 @@ public class QrelsTest{
   }
 
   @Test
+  public void testBeirQrelsAliases() {
+    List<String> names = Qrels.names().stream().filter(name -> name.startsWith("beir-v1.0.0-")).toList();
+    assertEquals(29, names.size());
+    for (String name : names) {
+      assertTrue(name, name.endsWith(".test"));
+      String base = name.substring(0, name.length() - ".test".length());
+      assertEquals("qrels." + name + ".txt", Qrels.getRegisteredPath(name));
+      assertEquals(name, Qrels.getCanonicalName(base));
+      assertEquals(name, Qrels.getCanonicalName(base + "-test"));
+    }
+  }
+
+  @Test
   public void testRetecoTrack1Qrels() throws IOException {
     assertEquals(52, Qrels.names().stream().filter(name -> name.startsWith("reteco-v1.1-track1")).count());
     assertQrels("reteco-v1.1-track1a-iota.dev", 3, 9);

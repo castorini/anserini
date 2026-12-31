@@ -30,6 +30,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 
 import io.anserini.StdOutStdErrRedirectableLuceneTestCase;
 import io.anserini.util.CacheDirectoryResolver;
@@ -93,14 +94,32 @@ public class ReproduceFromPrebuiltIndexesTest extends StdOutStdErrRedirectableLu
   }
 
   @Test
+  public void testBeirTopicAndEvalKeys() throws Exception {
+    var config = new ObjectMapper(new YAMLFactory()).readValue(
+        getClass().getResource("/reproduce/from-prebuilt-indexes/configs/beir.yaml"),
+        ReproduceFromPrebuiltIndexes.Config.class);
+
+    for (var condition : config.conditions) {
+      for (var topic : condition.topics) {
+        assertEquals("beir-v1.0.0-" + topic.dataset + ".test", topic.topic_key);
+        assertEquals(topic.topic_key, topic.eval_key);
+      }
+    }
+  }
+
+  @Test
   public void testBeirDryRun() throws Exception {
     ReproduceFromPrebuiltIndexes.main(new String[] {"--config", "beir", "--dry-run"});
 
-    assertTrue(out.toString().startsWith("Indexes referenced by this run"));
-    assertTrue(out.toString().contains("Total size across"));
-    assertTrue(out.toString().contains("# Running condition"));
-    assertTrue(out.toString().contains("Retrieval command"));
-    assertTrue(out.toString().contains("Eval command"));
+    String output = out.toString();
+    assertTrue(output.startsWith("Indexes referenced by this run"));
+    assertTrue(output.contains("Total size across"));
+    assertTrue(output.contains("# Running condition"));
+    assertTrue(output.contains("Retrieval command"));
+    assertTrue(output.contains("Eval command"));
+    assertTrue(output.contains("-topics beir-v1.0.0-trec-covid.test"));
+    assertTrue(output.contains("run.beir.flat.trec-covid.txt"));
+    assertFalse(output.contains("$dataset"));
   }
 
   @Test
