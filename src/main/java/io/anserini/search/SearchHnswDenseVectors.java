@@ -20,6 +20,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.SortedMap;
 
@@ -73,7 +74,7 @@ public final class SearchHnswDenseVectors<K extends Comparable<K>> implements Ru
 
   public SearchHnswDenseVectors(Args args) throws IOException {
     if (args.hits > args.efSearch) {
-      throw new IllegalArgumentException(String.format("-hits must be less than or equal to -efSearch (hits=%d, efSearch=%d).", args.hits, args.efSearch));
+      throw new IllegalArgumentException(String.format(Locale.ROOT, "-hits must be less than or equal to -efSearch (hits=%d, efSearch=%d).", args.hits, args.efSearch));
     }
 
     this.args = args;

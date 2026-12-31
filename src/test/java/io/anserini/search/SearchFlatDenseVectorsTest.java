@@ -457,7 +457,7 @@ public class SearchFlatDenseVectorsTest extends StdOutStdErrRedirectableLuceneTe
     runfile = "target/run-" + System.currentTimeMillis();
     searchArgs = new String[] {
         "-index", indexPath,
-        "-topics", "src/test/resources/sample_topics/sample-topics.msmarco-passage-dev-cosdpr-distil.trec",
+        "-topics", "src/test/resources/sample_topics/Trec",
         "-output", runfile,
         "-generator", "VectorQueryGenerator",
         // This works regardless of whether we specify the suffix (Encoder) or not.
@@ -467,18 +467,13 @@ public class SearchFlatDenseVectorsTest extends StdOutStdErrRedirectableLuceneTe
         "-hits", "5"};
     SearchFlatDenseVectors.main(searchArgs);
 
-    // Note output is slightly different from pre-encoded query vectors.
+    // The title would retrieve document 192 first instead of 680.
     TestUtils.checkRunFileApproximate(runfile, new String[] {
-        "2 Q0 208 1 0.578723 Anserini",
-        "2 Q0 224 2 0.578716 Anserini",
-        "2 Q0 384 3 0.573913 Anserini",
-        "2 Q0 136 4 0.573051 Anserini",
-        "2 Q0 720 5 0.571061 Anserini",
-        "1048585 Q0 624 1 0.568417 Anserini",
-        "1048585 Q0 120 2 0.563483 Anserini",
-        "1048585 Q0 320 3 0.558932 Anserini",
-        "1048585 Q0 328 4 0.550985 Anserini",
-        "1048585 Q0 232 5 0.550977 Anserini"
+        "1 Q0 680 1 0.634402 Anserini",
+        "1 Q0 688 2 0.610107 Anserini",
+        "1 Q0 440 3 0.607459 Anserini",
+        "1 Q0 736 4 0.601570 Anserini",
+        "1 Q0 536 5 0.597388 Anserini"
     });
 
     new File(runfile).delete();
