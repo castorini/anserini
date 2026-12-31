@@ -793,6 +793,7 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@pooriyasafaei](https://github.com/pooriyasafaei) on 2026-12-18 (commit [`5aca3c2`](https://github.com/castorini/anserini/commit/5aca3c20074f0b8c09e07fa4e802dabc104011f5))
 + Results reproduced by [@RxWhizz](https://github.com/RxWhizz) on 2026-12-19 (commit [`5aca3c2`](https://github.com/castorini/anserini/commit/5aca3c20074f0b8c09e07fa4e802dabc104011f5))
 + Results reproduced by [@hasannaveed](https://github.com/hasannaveed) on 2026-12-21 (commit [`5aca3c2`](https://github.com/castorini/anserini/commit/5aca3c20074f0b8c09e07fa4e802dabc104011f5))
++ Results reproduced by [@Barbod1380](https://github.com/Barbod1380) on 2026-12-22 (commit [`b274fa2`](https://github.com/castorini/anserini/commit/b274fa279a7a0c2e7083ec2e213953cbda56675a))
 + Results reproduced by [@aboodsalman](https://github.com/aboodsalman) on 2026-12-23 (commit [`b274fa2`](https://github.com/castorini/anserini/commit/b274fa279a7a0c2e7083ec2e213953cbda56675a))
 + Results reproduced by [@nir1r7](https://github.com/nir1r7) on 2026-12-23 (commit [`b274fa2`](https://github.com/castorini/anserini/commit/b274fa279a7a0c2e7083ec2e213953cbda56675a))
 + Results reproduced by [@JB-Cole](https://github.com/JB-Cole) on 2026-12-23 (commit [`938d23d`](https://github.com/castorini/anserini/commit/938d23dc56bf2defc1e2a4cd5d3464f5025c11de))
