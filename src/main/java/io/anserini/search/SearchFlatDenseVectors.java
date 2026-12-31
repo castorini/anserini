@@ -49,11 +49,11 @@ public final class SearchFlatDenseVectors<K extends Comparable<K>> implements Ru
     @Option(name = "-output", metaVar = "[file]", required = true, usage = "output file")
     public String output;
 
-    @Option(name = "-topicReader", usage = "TopicReader to use.")
+    @Option(name = "-topicReader", usage = "TopicReader to use")
     public String topicReader = "JsonIntVector";
 
-    @Option(name = "-topicField", usage = "Topic field that should be used as the query.")
-    public String topicField = "vector";
+    @Option(name = "-topicField", usage = "topic field to be used as the query (default: \"title\" with -encoder, \"vector\" otherwise)")
+    public String topicField = null;
 
     @Option(name = "-hits", metaVar = "[number]", usage = "max number of hits to return")
     public int hits = 1000;
@@ -61,10 +61,10 @@ public final class SearchFlatDenseVectors<K extends Comparable<K>> implements Ru
     @Option(name = "-runtag", metaVar = "[tag]", usage = "runtag")
     public String runtag = "Anserini";
 
-    @Option(name = "-format", metaVar = "[output format]", usage = "Output format, default \"trec\", alternative \"msmarco\".")
+    @Option(name = "-format", metaVar = "[output format]", usage = "output format (default: \"trec\", alternative \"msmarco\")")
     public String format = "trec";
 
-    @Option(name = "-options", usage = "Print information about options.")
+    @Option(name = "-options", usage = "print information about options")
     public Boolean options = false;
   }
 
@@ -84,26 +84,16 @@ public final class SearchFlatDenseVectors<K extends Comparable<K>> implements Ru
     LOG.info("Encoder: {}", args.encoder);
     LOG.info("Threads: {}", args.threads);
 
-    // We might not be able to successfully read topics for a variety of reasons. Gather all possible
-    // exceptions together as an unchecked exception to make initialization and error reporting clearer.
     SortedMap<K, Map<String, String>> topics = TopicReader.load(args.topics, args.topicReader);
-
-    // Now iterate through all the topics to pick out the right field with proper exception handling.
-    try {
-      topics.forEach((qid, topic) -> {
-        String query;
-        if ( args.encoder != null ) {
-          query = topic.get("title");
-        } else {
-          query = topic.get(args.topicField);
-        }
-        assert query != null;
-        qids.add(qid);
-        queries.add(query);
-      });
-    } catch (AssertionError|Exception e) {
-      throw new IllegalArgumentException(String.format("Unable to read topic field \"%s\".", args.topicField));
-    }
+    String topicField = args.topicField != null ? args.topicField : (args.encoder != null ? "title" : "vector");
+    topics.forEach((qid, topic) -> {
+      String query = topic.get(topicField);
+      if (query == null) {
+        throw new IllegalArgumentException(String.format("Unable to read topic field \"%s\".", topicField));
+      }
+      qids.add(qid);
+      queries.add(query);
+    });
   }
 
   @Override

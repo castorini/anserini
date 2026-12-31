@@ -42,7 +42,7 @@ models:
   - name: arctic-embed-l-flat-onnx
     display: ArcticEmbedL
     type: flat
-    params: -topicField title -encoder ArcticEmbedLEncoder
+    params: -encoder ArcticEmbedLEncoder
     results:
       nDCG@30:
         - 0.2519

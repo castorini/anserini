@@ -64,7 +64,7 @@ bin/run.sh io.anserini.search.SearchFlatDenseVectors \
   -topics rag24.test \
   -topicReader TsvString \
   -output runs/run.lucene-flat.msmarco-v2.1-doc-segmented-shard07.arctic-embed-l.model-arctic-embed-l-flat-onnx.topics-rag24.test.txt \
-  -topicField title -encoder ArcticEmbedLEncoder &
+  -encoder ArcticEmbedLEncoder &
 ```
 
 Evaluation can be performed using `trec_eval`:
