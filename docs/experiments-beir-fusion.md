@@ -201,3 +201,4 @@ done
 ## Reproduction Log[*](reproducibility.md)
 
 + Results reproduced by [@FarmersWrap](https://github.com/FarmersWrap) on 2025-10-05 (commit [`10ae206`](https://github.com/castorini/anserini/commit/10ae2062a5d5607657ec6abf842b08e50bf151c4))
++ Results reproduced by [@sHyanorn](https://github.com/sHyanorn) on 2026-12-30 (commit [`c9ac8bf`](https://github.com/castorini/anserini/commit/c9ac8bf3f2ceb39f8a56cfe9684910e37613be82)) for ArguAna, NFCorpus, SciFact, and SciDocs
