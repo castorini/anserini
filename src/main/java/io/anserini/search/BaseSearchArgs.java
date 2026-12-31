@@ -25,20 +25,20 @@ import org.kohsuke.args4j.Option;
  * different ways).
  */
 public class BaseSearchArgs {
-  @Option(name = "-index", metaVar = "[path]", required = true, usage = "Path to Lucene index")
+  @Option(name = "-index", metaVar = "[path]", required = true, usage = "path to Lucene index")
   public String index;
 
-  @Option(name = "-threads", metaVar = "[int]", usage = "Number of threads for running queries in parallel.")
+  @Option(name = "-threads", metaVar = "[int]", usage = "number of threads for running queries in parallel")
   public int threads = 4;
 
   // In some test collections, a document is used as a query, usually denoted by setting the qid as the docid. In this
   // case, we want to remove the docid from the ranked list.
-  @Option(name = "-removeQuery", usage = "Remove docids that have the query id when writing final run output.")
+  @Option(name = "-removeQuery", usage = "remove docids that have the query id when writing final run output")
   public Boolean removeQuery = false;
 
   // Note that this option is set to false by default because duplicate documents usually indicate some underlying
   // corpus or indexing issues, and we don't want to just eat errors silently.
-  @Option(name = "-removeDuplicates", usage = "Remove duplicate docids when writing final run output.")
+  @Option(name = "-removeDuplicates", usage = "remove duplicate docids when writing final run output")
   public Boolean removeDuplicates = false;
 
   // ---------------------------------------------
@@ -56,15 +56,15 @@ public class BaseSearchArgs {
   //
   // The options below control various aspects of this behavior.
 
-  @Option(name = "-selectMaxPassage", usage = "Select and retain only the max scoring segment from each document.")
+  @Option(name = "-selectMaxPassage", usage = "select and retain only the max scoring segment from each document")
   public Boolean selectMaxPassage = false;
 
   @Option(name = "-selectMaxPassage.delimiter", metaVar = "[regexp]",
-      usage = "The delimiter (as a regular regression) for splitting the segment id from the doc id.")
+      usage = "delimiter (as a regular expression) for splitting the segment id from the doc id")
   public String selectMaxPassageDelimiter = "\\.";
 
   @Option(name = "-selectMaxPassage.hits", metaVar = "[int]",
-      usage = "Maximum number of hits to return per topic after segment id removal. " +
-          "Note that this is different from '-hits', which specifies the number of hits including the segment id.")
+      usage = "maximum number of hits to return per topic after segment id removal; " +
+          "note that this is different from -hits, which specifies the number of hits including the segment id")
   public int selectMaxPassageHits = Integer.MAX_VALUE;
 }

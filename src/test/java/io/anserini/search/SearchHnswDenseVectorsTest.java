@@ -359,7 +359,6 @@ public class SearchHnswDenseVectorsTest extends StdOutStdErrRedirectableLuceneTe
         "-output", runfile,
         "-generator", "VectorQueryGenerator",
         "-topicReader", "JsonIntVector",
-        "-topicField", "vector",
         "-efSearch", "1000",
         "-hits", "5"};
     SearchHnswDenseVectors.main(searchArgs);
@@ -480,7 +479,6 @@ public class SearchHnswDenseVectorsTest extends StdOutStdErrRedirectableLuceneTe
         "-generator", "VectorQueryGenerator",
         "-encoder", "CosDprDistil",
         "-topicReader", "TsvInt",
-        "-topicField", "title",
         "-efSearch", "1000",
         "-hits", "5"};
     SearchHnswDenseVectors.main(searchArgs);
@@ -504,13 +502,13 @@ public class SearchHnswDenseVectorsTest extends StdOutStdErrRedirectableLuceneTe
     runfile = "target/run-" + System.currentTimeMillis();
     searchArgs = new String[] {
         "-index", indexPath,
-        "-topics", "src/test/resources/sample_topics/sample-topics.msmarco-passage-dev-cosdpr-distil.tsv",
+        "-topics", "src/test/resources/sample_topics/sample-topics.msmarco-passage-dev-cosdpr-distil.trec",
         "-output", runfile,
         "-generator", "VectorQueryGenerator",
         // This works regardless of whether we specify the suffix (Encoder) or not.
         "-encoder", "CosDprDistilEncoder",
-        "-topicReader", "TsvInt",
-        "-topicField", "title",
+        "-topicReader", "Trec",
+        "-topicField", "description",
         "-efSearch", "1000",
         "-hits", "5"};
     SearchHnswDenseVectors.main(searchArgs);
