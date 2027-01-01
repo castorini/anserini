@@ -18,6 +18,7 @@ package io.anserini.search;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.lucene.search.KnnFloatVectorQuery;
 import org.kohsuke.args4j.CmdLineException;
 import org.kohsuke.args4j.CmdLineParser;
 import org.kohsuke.args4j.ParserProperties;
@@ -48,8 +49,8 @@ import java.util.concurrent.Future;
 import java.util.stream.IntStream;
 
 /**
- * Main entry point for sharded HNSW dense vector search. Each query is encoded (or parsed) into a vector once, and the
- * vector is then used to search every shard. Queries are processed in batches to bound memory consumption.
+ * Main entry point for sharded HNSW dense vector search. Each query is encoded (or parsed) once, and the
+ * prepared query is then used to search every shard. Queries are processed in batches to bound memory consumption.
  */
 public final class SearchShardedHnswDenseVectors<K extends Comparable<K>> implements Runnable, Closeable {
   private static final Logger LOG = LogManager.getLogger(SearchShardedHnswDenseVectors.class);
@@ -58,7 +59,7 @@ public final class SearchShardedHnswDenseVectors<K extends Comparable<K>> implem
     // No additional arguments needed
   }
 
-  // Number of queries whose vectors and results are held in memory at a time.
+  // Number of queries whose prepared form and results are held in memory at a time.
   private static final int QUERY_BATCH_SIZE = 1024;
 
   private final Args args;
@@ -100,7 +101,7 @@ public final class SearchShardedHnswDenseVectors<K extends Comparable<K>> implem
     DenseEncoder loadedEncoder = null;
     try {
       for (String shardPath : shardPaths) {
-        // The encoder is intentionally left unset, since shards are searched with prepared query vectors.
+        // The encoder is intentionally left unset, since shards are searched with prepared queries.
         HnswDenseSearcher.Args shardArgs = new HnswDenseSearcher.Args();
         shardArgs.index = shardPath;
         shardArgs.queryGenerator = args.queryGenerator;
@@ -173,9 +174,9 @@ public final class SearchShardedHnswDenseVectors<K extends Comparable<K>> implem
       for (int start = 0; start < queries.size(); start += batchSize) {
         int from = start;
         int to = Math.min(start + batchSize, queries.size());
-        List<float[]> vectors = prepareVectors(from, to);
+        List<KnnFloatVectorQuery> prepared = prepareQueries(from, to);
         IntStream.range(0, searchers.size()).parallel()
-            .forEach(i -> searchShard(searchers.get(i), writers.get(i), from, vectors));
+            .forEach(i -> searchShard(searchers.get(i), writers.get(i), from, prepared));
         LOG.info("{} of {} queries processed", to, queries.size());
       }
     } catch (IOException e) {
@@ -220,22 +221,23 @@ public final class SearchShardedHnswDenseVectors<K extends Comparable<K>> implem
     }
   }
 
-  // Encodes or parses queries [from, to). The vector is null for a query that could not be prepared.
-  private List<float[]> prepareVectors(int from, int to) {
-    List<Callable<float[]>> tasks = new ArrayList<>(to - from);
+  // Encodes or parses queries [from, to). The result is null for a query that could not be prepared.
+  private List<KnnFloatVectorQuery> prepareQueries(int from, int to) {
+    List<Callable<KnnFloatVectorQuery>> tasks = new ArrayList<>(to - from);
     for (String query : queries.subList(from, to)) {
-      tasks.add(() -> encoder != null ? encoder.encode(query) :
-          generator.buildQuery(Constants.VECTOR, query, args.efSearch).getTargetCopy());
+      tasks.add(() -> encoder != null ?
+          new KnnFloatVectorQuery(Constants.VECTOR, encoder.encode(query), args.efSearch) :
+          generator.buildQuery(Constants.VECTOR, query, args.efSearch));
     }
     return runTasks(tasks, from);
   }
 
-  private void searchShard(HnswDenseSearcher<K> searcher, RunOutputWriter<K> writer, int from, List<float[]> vectors) {
-    List<Callable<ScoredDoc[]>> tasks = new ArrayList<>(vectors.size());
-    for (int i = 0; i < vectors.size(); i++) {
+  private void searchShard(HnswDenseSearcher<K> searcher, RunOutputWriter<K> writer, int from, List<KnnFloatVectorQuery> prepared) {
+    List<Callable<ScoredDoc[]>> tasks = new ArrayList<>(prepared.size());
+    for (int i = 0; i < prepared.size(); i++) {
       K qid = qids.get(from + i);
-      float[] vector = vectors.get(i);
-      tasks.add(() -> vector != null ? searcher.search(qid, vector, args.hits) : null);
+      KnnFloatVectorQuery query = prepared.get(i);
+      tasks.add(() -> query != null ? searcher.search(qid, query, args.hits) : null);
     }
 
     List<ScoredDoc[]> results = runTasks(tasks, from);

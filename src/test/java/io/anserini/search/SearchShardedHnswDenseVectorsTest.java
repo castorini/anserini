@@ -17,6 +17,7 @@
 package io.anserini.search;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
@@ -38,6 +39,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import io.anserini.encoder.dense.CountingArcticEmbedLEncoder;
 import io.anserini.search.query.CountingVectorQueryGenerator;
+import io.anserini.search.query.FilteredVectorQueryGenerator;
 
 /**
  * Tests for {@link SearchShardedHnswDenseVectors}
@@ -165,6 +167,24 @@ public class SearchShardedHnswDenseVectorsTest {
   }
 
   @Test
+  public void testQueryGeneratorFilterIsPreserved() throws Exception {
+    SearchShardedHnswDenseVectors.Args args = vectorArgs(writeVectorTopics(5));
+    try (SearchShardedHnswDenseVectors<Integer> searcher = new SearchShardedHnswDenseVectors<>(args)) {
+      searcher.run();
+    }
+    String docid = Files.readAllLines(Paths.get(args.output)).get(0).split(" ")[2];
+
+    args.queryGenerator = "FilteredVectorQueryGenerator";
+    FilteredVectorQueryGenerator.excludedDocid = docid;
+    try (SearchShardedHnswDenseVectors<Integer> searcher = new SearchShardedHnswDenseVectors<>(args)) {
+      searcher.run();
+    }
+
+    assertFalse(Files.readString(Paths.get(args.output)).contains(" " + docid + " "));
+    assertMatchesIndependentShardSearches(args);
+  }
+
+  @Test
   public void testQueriesEncodedOnceWithSingleEncoder() throws Exception {
     SearchShardedHnswDenseVectors.Args args = baseArgs();
     args.topics = new String[] {"src/test/resources/sample_topics/arctic.tsv"};
@@ -255,6 +275,7 @@ public class SearchShardedHnswDenseVectorsTest {
       shardArgs.index = SHARDS[i];
       shardArgs.topics = args.topics;
       shardArgs.topicReader = args.topicReader;
+      shardArgs.queryGenerator = args.queryGenerator;
       shardArgs.encoder = args.encoder;
       shardArgs.threads = args.threads;
       shardArgs.efSearch = args.efSearch;

@@ -217,8 +217,12 @@ public class HnswDenseSearcher<K extends Comparable<K>> extends BaseSearcher<K> 
    * @throws IOException if error encountered during search
    */
   public ScoredDoc[] search(@Nullable K qid, float[] query, int k) throws IOException {
-    KnnFloatVectorQuery vectorQuery = new KnnFloatVectorQuery(Constants.VECTOR, query, ((Args) args).efSearch);
-    TopDocs topDocs = getIndexSearcher().search(vectorQuery, k, BREAK_SCORE_TIES_BY_DOCID, true);
+    return search(qid, new KnnFloatVectorQuery(Constants.VECTOR, query, ((Args) args).efSearch), k);
+  }
+
+  // Searches with a prepared query, which can be shared across searchers over different indexes.
+  ScoredDoc[] search(@Nullable K qid, KnnFloatVectorQuery query, int k) throws IOException {
+    TopDocs topDocs = getIndexSearcher().search(query, k, BREAK_SCORE_TIES_BY_DOCID, true);
 
     return super.processLuceneTopDocs(qid, topDocs);
   }
@@ -253,10 +257,7 @@ public class HnswDenseSearcher<K extends Comparable<K>> extends BaseSearcher<K> 
       }
     }
 
-    KnnFloatVectorQuery vectorQuery = generator.buildQuery(Constants.VECTOR, query, ((Args) args).efSearch);
-    TopDocs topDocs = getIndexSearcher().search(vectorQuery, k, BREAK_SCORE_TIES_BY_DOCID, true);
-
-    return super.processLuceneTopDocs(qid, topDocs);
+    return search(qid, generator.buildQuery(Constants.VECTOR, query, ((Args) args).efSearch), k);
   }
 
   @Override
