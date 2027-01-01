@@ -18,6 +18,7 @@ package io.anserini.index;
 
 import io.anserini.collection.DocumentCollection;
 import io.anserini.collection.FileSegment;
+import io.anserini.collection.InvalidRecordException;
 import io.anserini.collection.SourceDocument;
 import io.anserini.index.generator.EmptyDocumentException;
 import io.anserini.index.generator.InvalidDocumentException;
@@ -31,6 +32,7 @@ import org.apache.logging.log4j.core.config.Configurator;
 import org.apache.lucene.document.Document;
 import org.apache.lucene.index.IndexWriter;
 import org.apache.lucene.index.Term;
+import org.apache.lucene.store.AlreadyClosedException;
 import org.kohsuke.args4j.Option;
 
 import java.io.File;
@@ -40,6 +42,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -108,15 +111,31 @@ public abstract class AbstractIndexer implements Runnable {
 
     @Override
     public void run() {
+      // Documents added since the global counter was last updated. Declared here so that they are still counted if
+      // the segment fails partway through.
+      int batch = 0;
+
       try (FileSegment<? extends SourceDocument> segment = collection.createFileSegment(inputFile)) {
         // We keep track of two separate counts: the total count of documents in this file segment (cnt),
         // and the number of documents in this current "batch" (batch). We update the global counter every
         // 10k documents: this is so that we get intermediate updates, which is informative if a collection
         // has only one file segment; see https://github.com/castorini/anserini/issues/683
         int cnt = 0;
-        int batch = 0;
 
-        for (SourceDocument d : segment) {
+        Iterator<? extends SourceDocument> records = segment.iterator();
+        while (true) {
+          SourceDocument d;
+          try {
+            if (!records.hasNext()) {
+              break;
+            }
+            d = records.next();
+          } catch (InvalidRecordException e) {
+            counters.errors.incrementAndGet();
+            LOG.error("{}: skipping invalid record: {}", inputFile, e.getMessage());
+            continue;
+          }
+
           if (!d.indexable()) {
             counters.unindexable.incrementAndGet();
             continue;
@@ -147,6 +166,14 @@ public abstract class AbstractIndexer implements Runnable {
           } catch (InvalidDocumentException e3) {
             counters.errors.incrementAndGet();
             continue;
+          } catch (AlreadyClosedException e4) {
+            // The IndexWriter is no longer usable, so there is no point in trying further documents.
+            throw e4;
+          } catch (RuntimeException e5) {
+            // Something is wrong with this document only, e.g., it is missing a required field.
+            counters.errors.incrementAndGet();
+            LOG.error("{}: skipping document: {}", inputFile, e5.getMessage());
+            continue;
           }
 
           // Add the counts from this batch, reset batch counter.
@@ -158,6 +185,7 @@ public abstract class AbstractIndexer implements Runnable {
 
         // Add the remaining documents.
         counters.indexed.addAndGet(batch);
+        batch = 0;
 
         int skipped = segment.getSkippedCount();
         if (skipped > 0) {
@@ -179,8 +207,11 @@ public abstract class AbstractIndexer implements Runnable {
             inputFile.getParent().getFileName().toString(), File.separator,
             inputFile.getFileName().toString(), cnt);
       } catch (Exception e) {
+        // The rest of this segment cannot be read or indexed, so make sure the failure shows up in the counters.
+        counters.indexed.addAndGet(batch);
+        counters.errors.incrementAndGet();
         e.printStackTrace();
-        LOG.error("{}: Unexpected Exception: {}", Thread.currentThread().getName(), e.getMessage());
+        LOG.error("{}: Unexpected Exception, rest of file not indexed: {}", inputFile, e.getMessage());
       }
     }
   }

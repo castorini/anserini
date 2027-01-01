@@ -135,15 +135,28 @@ public class JsonCollection extends DocumentCollection<JsonCollection.Document> 
       if (node == null) {
         throw new NoSuchElementException("JsonNode is empty");
       } else if (node.isObject()) {
-        bufferedRecord = (T) createNewDocument(node);
-        if (iterator.hasNext()) { // if bufferedReader contains JSON line objects, we parse the next JSON into node
-          node = iterator.next();
-        } else {
-          atEOF = true; // there is no more JSON object in the bufferedReader
+        T record;
+        try {
+          record = (T) createNewDocument(node);
+        } catch (RuntimeException e) {
+          // Move past the bad record first, so that the caller can carry on with the rest of the file.
+          advance();
+          throw new InvalidRecordException(e.toString(), e);
         }
+        bufferedRecord = record;
+        advance();
       } else {
-        LOG.error("Error: invalid JsonNode type");
-        throw new NoSuchElementException("Invalid JsonNode type");
+        String nodeType = node.getNodeType().toString();
+        advance();
+        throw new InvalidRecordException("Invalid JsonNode type: " + nodeType);
+      }
+    }
+
+    private void advance() {
+      if (iterator.hasNext()) { // if bufferedReader contains JSON line objects, we parse the next JSON into node
+        node = iterator.next();
+      } else {
+        atEOF = true; // there is no more JSON object in the bufferedReader
       }
     }
 
