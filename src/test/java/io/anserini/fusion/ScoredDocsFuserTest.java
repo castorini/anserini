@@ -186,6 +186,53 @@ public class ScoredDocsFuserTest extends StdOutStdErrRedirectableLuceneTestCase 
   }
 
   @Test
+  public void testSavePreservesDistinctFusionScores() throws Exception {
+    Path dir = createTempDir();
+    Path input = dir.resolve("input.txt");
+    Path output = dir.resolve("output.txt");
+    // The first two scores tie, but rounding all three to 0.028219 would
+    // let trec_eval rank z first even though it has a lower score.
+    Files.write(input, List.of(
+        "q1 Q0 b 1 0.028219396 test",
+        "q1 Q0 a 2 0.028219396 test",
+        "q1 Q0 z 3 0.028218696 test",
+        "q2 Q0 z 1 0.028218696 test",
+        "q2 Q0 a 2 0.028218696 test",
+        "q3 Q0 a 1 0.0000001 test",
+        "q3 Q0 z 2 -0.0000001 test",
+        "q4 Q0 a 1 0.0 test",
+        "q4 Q0 z 2 -0.0 test"));
+    ScoredDocs run = ScoredDocsFuser.readRun(input, false);
+    ScoredDocsFuser.saveToTxt(output, "test", run);
+
+    ScoredDocs saved = ScoredDocsFuser.readRun(output, false);
+    assertArrayEquals(run.docids, saved.docids);
+    assertEquals(run.scores[0], saved.scores[0], 0f);
+    assertEquals(saved.scores[0], saved.scores[1], 0f);
+    assertEquals(run.scores[2], saved.scores[2], 0f);
+    assertTrue(saved.scores[1] > saved.scores[2]);
+    // Genuine ties in another topic keep the six-decimal output.
+    assertEquals("q2 Q0 z 1 0.028219 test", Files.readAllLines(output).get(3));
+    assertTrue(saved.scores[5] > saved.scores[6]);
+    assertEquals("q4 Q0 z 2 -0.000000 test", Files.readAllLines(output).get(8));
+  }
+
+  @Test
+  public void testMergeBreaksTiesAtCutoffBeforeWriting() throws Exception {
+    Path dir = createTempDir();
+    Path left = dir.resolve("left.txt");
+    Path right = dir.resolve("right.txt");
+    Files.write(left, List.of("q Q0 a 1 3 left", "q Q0 z 2 2 left"));
+    Files.write(right, List.of("q Q0 z 1 3 right", "q Q0 a 2 2 right"));
+    ScoredDocs a = ScoredDocsFuser.readRun(left, false);
+    ScoredDocs b = ScoredDocsFuser.readRun(right, false);
+    for (List<ScoredDocs> runs : List.of(List.of(a, b), List.of(b, a))) {
+      ScoredDocs merged = ScoredDocsFuser.merge(runs, 2, 1);
+      assertArrayEquals(new String[]{"z"}, merged.docids);
+    }
+  }
+
+  @Test
   public void testRunOutputIndependentOfLocale() throws Exception {
     Locale previousFormatLocale = Locale.getDefault(Locale.Category.FORMAT);
     Path output = createTempDir().resolve("run.txt");

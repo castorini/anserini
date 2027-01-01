@@ -269,6 +269,8 @@ public class ScoredDocsFuser {
 
   /**
    * Saves a ScoredDocs run data to a text file in the TREC run format.
+   * Distinct scores that would tie at six decimal places within a topic
+   * are written with enough digits to recover their original float values.
    * 
    * @param outputPath Path to the output file.
    * @param tag Tag to be added to each record in the TREC run file. If null, the existing tags are retained.
@@ -283,9 +285,39 @@ public class ScoredDocsFuser {
 
     ScoredDocsFuser.sortScoredDocs(run);
     try (BufferedWriter writer = Files.newBufferedWriter(outputPath)) {
-      for (int i = 0; i < run.lucene_documents.length; i++) {
-        writer.write(String.format(Locale.ROOT, "%s Q0 %s %d %.6f %s%n",
-          run.lucene_documents[i].get(TOPIC), run.docids[i], run.lucene_docids[i], run.scores[i], tag));
+      // trec_eval ranks by score, ignoring the rank column. Keep the usual
+      // six decimals unless they would tie distinct scores within a topic.
+      int length = run.lucene_documents.length;
+      int start = 0;
+      String rounded = String.format(Locale.ROOT, "%.6f", run.scores[0]);
+      for (int end = 1; end <= length; end++) {
+        String topic = run.lucene_documents[start].get(TOPIC);
+        boolean sameTopic = end < length && topic.equals(run.lucene_documents[end].get(TOPIC));
+        if (sameTopic && run.scores[start] == run.scores[end]) {
+          continue;
+        }
+
+        String next = end < length ? String.format(Locale.ROOT, "%.6f", run.scores[end]) : null;
+        // Scores are descending. Opposite signs can also round to the same numeric zero.
+        if (sameTopic && (rounded.equals(next) || (rounded.equals("0.000000") && next.equals("-0.000000")))) {
+          continue;
+        }
+
+        // Scores are sorted, so comparing the endpoints covers the whole group.
+        boolean collision = run.scores[start] != run.scores[end - 1];
+        for (int i = start; i < end; i++) {
+          String score = rounded;
+          if (collision) {
+            score = Float.toString(run.scores[i]);
+          } else if (Float.compare(run.scores[i], run.scores[start]) != 0) {
+            // Preserve the sign of zero for a genuine tie.
+            score = String.format(Locale.ROOT, "%.6f", run.scores[i]);
+          }
+          writer.write(topic + " Q0 " + run.docids[i] + " " + run.lucene_docids[i] + " " + score + " " + tag);
+          writer.newLine();
+        }
+        start = end;
+        rounded = next;
       }
     }
   }
