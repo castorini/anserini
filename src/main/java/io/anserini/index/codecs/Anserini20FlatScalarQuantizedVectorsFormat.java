@@ -35,20 +35,32 @@ import org.apache.lucene.index.VectorSimilarityFunction;
 import org.apache.lucene.search.AcceptDocs;
 import org.apache.lucene.search.DocIdSetIterator;
 import org.apache.lucene.search.KnnCollector;
+import org.apache.lucene.search.VectorScorer;
 import org.apache.lucene.util.Bits;
 import org.apache.lucene.util.IORunnable;
+import org.apache.lucene.util.quantization.QuantizedByteVectorValues.ScalarEncoding;
 
 public class Anserini20FlatScalarQuantizedVectorsFormat extends KnnVectorsFormat {
 
   static final String NAME = "Anserini20FlatScalarQuantizedVectorsFormat";
 
-  private final KnnVectorsFormat format = new Lucene104ScalarQuantizedVectorsFormat();
+  private final KnnVectorsFormat format;
 
   /**
-   * Sole constructor
+   * Creates a format with the default 8-bit encoding. Lucene also uses this constructor to open existing indexes.
    */
   public Anserini20FlatScalarQuantizedVectorsFormat() {
+    this(ScalarEncoding.UNSIGNED_BYTE);
+  }
+
+  /**
+   * Creates a format with the specified encoding.
+   *
+   * @param encoding scalar encoding used to write vectors
+   */
+  public Anserini20FlatScalarQuantizedVectorsFormat(ScalarEncoding encoding) {
     super(NAME);
+    this.format = new Lucene104ScalarQuantizedVectorsFormat(encoding);
   }
 
   @Override
@@ -136,15 +148,16 @@ public class Anserini20FlatScalarQuantizedVectorsFormat extends KnnVectorsFormat
       if (vectors == null) {
         return;
       }
-      VectorSimilarityFunction similarity = VectorSimilarityFunction.DOT_PRODUCT;
-      FloatVectorValues vectorValues = vectors.copy();
-      KnnVectorValues.DocIndexIterator it = vectorValues.iterator();
+      // The scorer uses the quantized vectors, whereas vectorValue() returns the original floats.
+      VectorScorer scorer = vectors.scorer(target);
+      if (scorer == null) {
+        return;
+      }
+      DocIdSetIterator it = scorer.iterator();
       Bits bits = acceptDocs == null ? null : acceptDocs.bits();
       for (int doc = it.nextDoc(); doc != DocIdSetIterator.NO_MORE_DOCS; doc = it.nextDoc()) {
         if (bits == null || bits.get(doc)) {
-          int ord = it.index();
-          float score = similarity.compare(target, vectorValues.vectorValue(ord));
-          knnCollector.collect(doc, score);
+          knnCollector.collect(doc, scorer.score());
         }
         knnCollector.incVisitedCount(1);
       }

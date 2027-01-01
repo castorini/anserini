@@ -17,6 +17,7 @@
 package io.anserini.index;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -24,7 +25,17 @@ import java.util.Map;
 import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.core.config.Configurator;
+import org.apache.lucene.codecs.lucene104.Lucene104ScalarQuantizedVectorsFormat;
+import org.apache.lucene.codecs.lucene104.Lucene104ScalarQuantizedVectorsReader;
+import org.apache.lucene.codecs.perfield.PerFieldKnnVectorsFormat;
 import org.apache.lucene.index.IndexReader;
+import org.apache.lucene.index.SegmentReadState;
+import org.apache.lucene.index.SegmentReader;
+import org.apache.lucene.index.VectorSimilarityFunction;
+import org.apache.lucene.search.IndexSearcher;
+import org.apache.lucene.search.KnnFloatVectorQuery;
+import org.apache.lucene.store.IOContext;
+import org.apache.lucene.util.quantization.QuantizedByteVectorValues.ScalarEncoding;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -206,22 +217,74 @@ public class IndexFlatDenseVectorsTest extends StdOutStdErrRedirectableLuceneTes
 
   @Test
   public void testQuantizedInt8() throws Exception {
+    checkQuantizedIndex(indexWith("-quantize.sqv"), ScalarEncoding.UNSIGNED_BYTE);
+  }
+
+  @Test
+  public void testQuantizedEncodingsAndScores() throws Exception {
+    for (int bits : new int[] {1, 2, 4, 7, 8}) {
+      String path = indexWith("-quantize.sqv", "-quantize.bits", Integer.toString(bits));
+      checkQuantizedIndex(path, ScalarEncoding.fromNumBits(bits));
+    }
+  }
+
+  private void checkQuantizedIndex(String path, ScalarEncoding encoding) throws IOException {
+    try (IndexReader reader = IndexReaderUtils.getReader(path);
+         var lucene = openWithLucene((SegmentReader) getOnlyLeafReader(reader))) {
+      assertEquals(100, IndexReaderUtils.getIndexStats(reader, Constants.VECTOR).get("documents"));
+      assertEquals(encoding, lucene.getQuantizedVectorValues(Constants.VECTOR).getScalarEncoding());
+
+      var vectors = lucene.getFloatVectorValues(Constants.VECTOR);
+      float[] target = vectors.vectorValue(0).clone();
+      var expected = lucene.getRandomVectorScorer(Constants.VECTOR, target);
+      var query = new KnnFloatVectorQuery(Constants.VECTOR, target, 100);
+      var hits = new IndexSearcher(reader).search(query, 100).scoreDocs;
+      assertEquals(100, hits.length);
+
+      boolean differsFromFloat = false;
+      for (var hit : hits) {
+        // Every document in this sample has a vector, so ordinals match docids.
+        assertEquals(encoding.toString(), expected.score(hit.doc), hit.score, 0.0f);
+        differsFromFloat |= hit.score != VectorSimilarityFunction.DOT_PRODUCT.compare(target, vectors.vectorValue(hit.doc));
+      }
+      assertTrue("All scores matched the original floats for " + encoding, differsFromFloat);
+    }
+  }
+
+  // Opens the index with Lucene's own reader, so the expected scores don't come from Anserini's search code.
+  private static Lucene104ScalarQuantizedVectorsReader openWithLucene(SegmentReader segment) throws IOException {
+    var field = segment.getFieldInfos().fieldInfo(Constants.VECTOR);
+    String suffix = field.getAttribute(PerFieldKnnVectorsFormat.PER_FIELD_FORMAT_KEY) + "_"
+        + field.getAttribute(PerFieldKnnVectorsFormat.PER_FIELD_SUFFIX_KEY);
+    SegmentReadState state = new SegmentReadState(segment.directory(), segment.getSegmentInfo().info,
+        segment.getFieldInfos(), IOContext.DEFAULT, suffix);
+    return (Lucene104ScalarQuantizedVectorsReader) new Lucene104ScalarQuantizedVectorsFormat().fieldsReader(state);
+  }
+
+  @Test
+  public void testInvalidQuantizationBits() throws Exception {
+    for (int bits : new int[] {-1, 0, 3, 5, 6, 9}) {
+      var error = expectThrows(IllegalArgumentException.class,
+          () -> indexWith("-quantize.sqv", "-quantize.bits", Integer.toString(bits)));
+      assertTrue(error.getMessage().contains("must be one of"));
+    }
+  }
+
+  @Test
+  public void testQuantizationBitsRequiresSQV() throws Exception {
+    // Passing the default explicitly still requires -quantize.sqv.
+    var error = expectThrows(IllegalArgumentException.class, () -> indexWith("-quantize.bits", "8"));
+    assertTrue(error.getMessage().contains("requires -quantize.sqv"));
+  }
+
+  private String indexWith(String... options) throws Exception {
     String indexPath = newIndexPath("target/lucene-test-index.flat.");
-    String[] indexArgs = new String[] {
+    List<String> args = new ArrayList<>(List.of(
         "-collection", "JsonDenseVectorCollection",
         "-input", "src/test/resources/sample_docs/openai_ada2/json_vector",
-        "-index", indexPath,
-        "-generator", "DenseVectorDocumentGenerator",
-        "-threads", "1", "-quantize.sqv"
-    };
-
-    IndexFlatDenseVectors.main(indexArgs);
-
-    IndexReader reader = IndexReaderUtils.getReader(indexPath);
-    assertNotNull(reader);
-
-    Map<String, Object> results = IndexReaderUtils.getIndexStats(reader, Constants.VECTOR);
-    assertNotNull(results);
-    assertEquals(100, results.get("documents"));
+        "-index", indexPath, "-generator", "DenseVectorDocumentGenerator", "-threads", "1"));
+    args.addAll(List.of(options));
+    IndexFlatDenseVectors.main(args.toArray(String[]::new));
+    return indexPath;
   }
 }
