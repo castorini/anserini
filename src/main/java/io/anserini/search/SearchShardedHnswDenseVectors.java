@@ -22,6 +22,10 @@ import org.kohsuke.args4j.CmdLineException;
 import org.kohsuke.args4j.CmdLineParser;
 import org.kohsuke.args4j.ParserProperties;
 
+import io.anserini.encoder.dense.DenseEncoder;
+import io.anserini.index.Constants;
+import io.anserini.search.query.VectorQueryGenerator;
+import io.anserini.search.topicreader.TopicReader;
 import io.anserini.util.LoggingBootstrap;
 
 import java.io.Closeable;
@@ -34,10 +38,18 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.SortedMap;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.stream.IntStream;
 
 /**
- * Main entry point for sharded HNSW dense vector search.
+ * Main entry point for sharded HNSW dense vector search. Each query is encoded (or parsed) into a vector once, and the
+ * vector is then used to search every shard. Queries are processed in batches to bound memory consumption.
  */
 public final class SearchShardedHnswDenseVectors<K extends Comparable<K>> implements Runnable, Closeable {
   private static final Logger LOG = LogManager.getLogger(SearchShardedHnswDenseVectors.class);
@@ -46,8 +58,16 @@ public final class SearchShardedHnswDenseVectors<K extends Comparable<K>> implem
     // No additional arguments needed
   }
 
+  // Number of queries whose vectors and results are held in memory at a time.
+  private static final int QUERY_BATCH_SIZE = 1024;
+
   private final Args args;
-  private final List<SearchHnswDenseVectors<K>> searchers;
+  private final int batchSize;
+  private final List<HnswDenseSearcher<K>> searchers = new ArrayList<>();
+  private final List<K> qids = new ArrayList<>();
+  private final List<String> queries = new ArrayList<>();
+  private final VectorQueryGenerator generator;
+  private final DenseEncoder encoder;
 
   /*
    * Constructor for sharded HNSW dense vector search.
@@ -56,61 +76,76 @@ public final class SearchShardedHnswDenseVectors<K extends Comparable<K>> implem
    * e.g., "-index msmarco-v2.1-doc-segmented-shard00.arctic-embed-l.hnsw-int8,msmarco-v2.1-doc-segmented-shard01.arctic-embed-l.hnsw-int8"
    */
   public SearchShardedHnswDenseVectors(Args args) throws IOException {
+    this(args, QUERY_BATCH_SIZE);
+  }
+
+  SearchShardedHnswDenseVectors(Args args, int batchSize) throws IOException {
+    if (args.hits > args.efSearch) {
+      throw new IllegalArgumentException(String.format(Locale.ROOT, "-hits must be less than or equal to -efSearch (hits=%d, efSearch=%d).", args.hits, args.efSearch));
+    }
+
     this.args = args;
-    this.searchers = new ArrayList<>();
-    
+    this.batchSize = batchSize;
+
     // Parse comma-separated shard paths
     String[] shardPaths = args.index.split(",");
-    int threadsPerShard = args.threads;
 
     LOG.info("============ Initializing {} ============", this.getClass().getSimpleName());
-    LOG.info("Using {} shards", shardPaths.length);
+    LOG.info("Using {} shards: {}", shardPaths.length, args.index);
     LOG.info("Topics: {}", Arrays.toString(args.topics));
     LOG.info("Query generator: {}", args.queryGenerator);
     LOG.info("Encoder: {}", args.encoder);
-    LOG.info("Threads: {}", args.threads);
-    LOG.info("Threads per shard: {}", threadsPerShard);
+    LOG.info("Threads per shard: {}", args.threads);
 
-    // Initialize searchers for each shard
-    // Each individual searcher will validate its own parameters
+    DenseEncoder loadedEncoder = null;
     try {
       for (String shardPath : shardPaths) {
-        Args shardArgs = new Args();
-        // Copy all args from the parent
-        shardArgs.topics = args.topics;
-        shardArgs.output = args.output;
-        shardArgs.topicReader = args.topicReader;
-        shardArgs.topicField = args.topicField;
-        shardArgs.hits = args.hits;
-        shardArgs.runtag = args.runtag;
-        shardArgs.format = args.format;
-        shardArgs.options = args.options;
-
-        // Set shard-specific args
+        // The encoder is intentionally left unset, since shards are searched with prepared query vectors.
+        HnswDenseSearcher.Args shardArgs = new HnswDenseSearcher.Args();
         shardArgs.index = shardPath;
-        shardArgs.encoder = args.encoder;
         shardArgs.queryGenerator = args.queryGenerator;
         shardArgs.efSearch = args.efSearch;
-        shardArgs.threads = threadsPerShard;
+        shardArgs.threads = args.threads;
 
-        searchers.add(new SearchHnswDenseVectors<K>(shardArgs));
+        searchers.add(new HnswDenseSearcher<>(shardArgs));
       }
+
+      this.generator = HnswDenseSearcher.loadQueryGenerator(args.queryGenerator);
+      loadedEncoder = args.encoder != null ? HnswDenseSearcher.loadEncoder(args.encoder) : null;
+
+      SortedMap<K, Map<String, String>> topics = TopicReader.load(args.topics, args.topicReader);
+      String topicField = args.topicField != null ? args.topicField : (args.encoder != null ? "title" : "vector");
+      topics.forEach((qid, topic) -> {
+        String query = topic.get(topicField);
+        if (query == null) {
+          throw new IllegalArgumentException(String.format("Unable to read topic field \"%s\".", topicField));
+        }
+        qids.add(qid);
+        queries.add(query);
+      });
     } catch (Exception e) {
-      close();
+      closeAll(loadedEncoder);
       throw e;
     }
+    this.encoder = loadedEncoder;
   }
 
   @Override
   public void close() throws IOException {
+    closeAll(encoder);
+  }
+
+  private void closeAll(DenseEncoder encoder) {
     LOG.info("Closing searchers...");
-    for (SearchHnswDenseVectors<K> searcher : searchers) {
+    for (HnswDenseSearcher<K> searcher : searchers) {
       try {
         searcher.close();
-        LOG.info("Closed searcher: {}", searcher.getClass().getSimpleName());
       } catch (IOException e) {
-        LOG.warn("Error closing searcher: {}", searcher.getClass().getSimpleName(), e);
+        LOG.warn("Error closing searcher", e);
       }
+    }
+    if (encoder != null) {
+      encoder.close();
     }
     LOG.info("All searchers closed.");
   }
@@ -129,14 +164,32 @@ public final class SearchShardedHnswDenseVectors<K extends Comparable<K>> implem
         })
         .toList();
 
-    IntStream.range(0, searchers.size()).parallel().forEach(i -> {
-      SearchHnswDenseVectors<K> searcher = searchers.get(i);
-      String shardOutputPath = shardOutputPaths.get(i);
-      LOG.info("Processing shard {} -> {}", i, shardOutputPath);
+    List<RunOutputWriter<K>> writers = new ArrayList<>();
+    try {
+      for (String shardOutputPath : shardOutputPaths) {
+        writers.add(new RunOutputWriter<>(shardOutputPath, args.format, args.runtag, null));
+      }
 
-      searcher.args.output = shardOutputPath;
-      searcher.run();
-    });
+      for (int start = 0; start < queries.size(); start += batchSize) {
+        int from = start;
+        int to = Math.min(start + batchSize, queries.size());
+        List<float[]> vectors = prepareVectors(from, to);
+        IntStream.range(0, searchers.size()).parallel()
+            .forEach(i -> searchShard(searchers.get(i), writers.get(i), from, vectors));
+        LOG.info("{} of {} queries processed", to, queries.size());
+      }
+    } catch (IOException e) {
+      // Rethrow as unchecked; if we encounter an exception here, the caller should really look into it.
+      throw new RuntimeException(e);
+    } finally {
+      for (RunOutputWriter<K> writer : writers) {
+        try {
+          writer.close();
+        } catch (IOException e) {
+          LOG.warn("Error closing shard output", e);
+        }
+      }
+    }
 
     LOG.info("Concatenating shard results into {}", args.output);
     try {
@@ -165,6 +218,53 @@ public final class SearchShardedHnswDenseVectors<K extends Comparable<K>> implem
     } catch (IOException e) {
       throw new RuntimeException("Error concatenating shard results: " + e.getMessage(), e);
     }
+  }
+
+  // Encodes or parses queries [from, to). The vector is null for a query that could not be prepared.
+  private List<float[]> prepareVectors(int from, int to) {
+    List<Callable<float[]>> tasks = new ArrayList<>(to - from);
+    for (String query : queries.subList(from, to)) {
+      tasks.add(() -> encoder != null ? encoder.encode(query) :
+          generator.buildQuery(Constants.VECTOR, query, args.efSearch).getTargetCopy());
+    }
+    return runTasks(tasks, from);
+  }
+
+  private void searchShard(HnswDenseSearcher<K> searcher, RunOutputWriter<K> writer, int from, List<float[]> vectors) {
+    List<Callable<ScoredDoc[]>> tasks = new ArrayList<>(vectors.size());
+    for (int i = 0; i < vectors.size(); i++) {
+      K qid = qids.get(from + i);
+      float[] vector = vectors.get(i);
+      tasks.add(() -> vector != null ? searcher.search(qid, vector, args.hits) : null);
+    }
+
+    List<ScoredDoc[]> results = runTasks(tasks, from);
+    for (int i = 0; i < results.size(); i++) {
+      if (results.get(i) != null) {
+        writer.writeTopic(qids.get(from + i), queries.get(from + i), results.get(i));
+      }
+    }
+  }
+
+  // Runs one task per query, returning results in query order. As in HnswDenseSearcher#batch_search, a query that fails
+  // does not stop the others; its result is null.
+  private <T> List<T> runTasks(List<Callable<T>> tasks, int from) {
+    List<T> results = new ArrayList<>(tasks.size());
+    try (ExecutorService executor = Executors.newWorkStealingPool(args.threads)) {
+      List<Future<T>> futures = executor.invokeAll(tasks);
+      for (int i = 0; i < futures.size(); i++) {
+        try {
+          results.add(futures.get(i).get());
+        } catch (ExecutionException e) {
+          LOG.error("Error processing query {}", qids.get(from + i), e.getCause());
+          results.add(null);
+        }
+      }
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new RuntimeException("Interrupted while processing queries.", e);
+    }
+    return results;
   }
 
   public static void main(String[] args) throws Exception {

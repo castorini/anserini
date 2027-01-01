@@ -16,17 +16,28 @@
 
 package io.anserini.search;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.core.config.Configurator;
 import org.junit.After;
 import org.junit.BeforeClass;
 import org.junit.Test;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import io.anserini.encoder.dense.CountingArcticEmbedLEncoder;
+import io.anserini.search.query.CountingVectorQueryGenerator;
 
 /**
  * Tests for {@link SearchShardedHnswDenseVectors}
@@ -36,6 +47,12 @@ public class SearchShardedHnswDenseVectorsTest {
   // As a result, we cannot just call suppressJvmLogging() - must duplicate code below.
   private static final String SHARDED_RUN = "target/run-sharded-test";
   private static final String SHARDED_VECTORS_RUN = "target/run-sharded-vectors-test";
+  private static final String INDEPENDENT_RUN = "target/run-sharded-independent-test";
+  private static final String TOPICS = "target/topics-sharded-test.jsonl";
+  private static final String[] SHARDS = {
+      "src/test/resources/prebuilt_indexes/fake-index-shard00",
+      "src/test/resources/prebuilt_indexes/fake-index-shard01"
+  };
 
   @BeforeClass
   public static void setupClass() {
@@ -55,6 +72,8 @@ public class SearchShardedHnswDenseVectorsTest {
   public void tearDown() {
     deleteRunFiles(SHARDED_RUN);
     deleteRunFiles(SHARDED_VECTORS_RUN);
+    new File(INDEPENDENT_RUN).delete();
+    new File(TOPICS).delete();
   }
 
   @Test
@@ -129,6 +148,129 @@ public class SearchShardedHnswDenseVectorsTest {
     assertRunFileExistsAndNonEmpty(runfile);
     assertRunFileExistsAndNonEmpty(runfile + ".shard00");
     assertRunFileExistsAndNonEmpty(runfile + ".shard01");
+  }
+
+  @Test
+  public void testVectorsParsedOncePerQuery() throws Exception {
+    SearchShardedHnswDenseVectors.Args args = vectorArgs(writeVectorTopics(5));
+    args.queryGenerator = "CountingVectorQueryGenerator";
+
+    CountingVectorQueryGenerator.PARSED.set(0);
+    try (SearchShardedHnswDenseVectors<Integer> searcher = new SearchShardedHnswDenseVectors<>(args)) {
+      searcher.run();
+    }
+
+    assertEquals(5, CountingVectorQueryGenerator.PARSED.get());
+    assertMatchesIndependentShardSearches(args);
+  }
+
+  @Test
+  public void testQueriesEncodedOnceWithSingleEncoder() throws Exception {
+    SearchShardedHnswDenseVectors.Args args = baseArgs();
+    args.topics = new String[] {"src/test/resources/sample_topics/arctic.tsv"};
+    args.topicReader = "TsvString";
+    args.encoder = "CountingArcticEmbedL";
+
+    CountingArcticEmbedLEncoder.CREATED.set(0);
+    CountingArcticEmbedLEncoder.CLOSED.set(0);
+    CountingArcticEmbedLEncoder.ENCODED.set(0);
+    try (SearchShardedHnswDenseVectors<String> searcher = new SearchShardedHnswDenseVectors<>(args)) {
+      searcher.run();
+    }
+
+    assertEquals(1, CountingArcticEmbedLEncoder.CREATED.get());
+    assertEquals(1, CountingArcticEmbedLEncoder.CLOSED.get());
+    assertEquals(2, CountingArcticEmbedLEncoder.ENCODED.get());
+    assertMatchesIndependentShardSearches(args);
+  }
+
+  @Test
+  public void testResultsDoNotDependOnBatchSize() throws Exception {
+    SearchShardedHnswDenseVectors.Args args = vectorArgs(writeVectorTopics(5));
+
+    for (String format : new String[] {"trec", "msmarco"}) {
+      args.format = format;
+      for (int batchSize : new int[] {1, 2, 5, 6}) {
+        try (SearchShardedHnswDenseVectors<Integer> searcher = new SearchShardedHnswDenseVectors<>(args, batchSize)) {
+          searcher.run();
+        }
+        assertMatchesIndependentShardSearches(args);
+      }
+    }
+  }
+
+  @Test
+  public void testMalformedVectorOnlySkipsThatQuery() throws Exception {
+    Path topics = writeVectorTopics(3);
+    Files.writeString(topics, "{\"qid\": 4, \"vector\": []}\n", StandardOpenOption.APPEND);
+    SearchShardedHnswDenseVectors.Args args = vectorArgs(topics);
+
+    Configurator.setLevel(SearchShardedHnswDenseVectors.class.getName(), Level.OFF);
+    try (SearchShardedHnswDenseVectors<Integer> searcher = new SearchShardedHnswDenseVectors<>(args)) {
+      searcher.run();
+    } finally {
+      Configurator.setLevel(SearchShardedHnswDenseVectors.class.getName(), Level.ERROR);
+    }
+
+    assertMatchesIndependentShardSearches(args);
+  }
+
+  private static SearchShardedHnswDenseVectors.Args baseArgs() {
+    SearchShardedHnswDenseVectors.Args args = new SearchShardedHnswDenseVectors.Args();
+    args.index = String.join(",", SHARDS);
+    args.output = SHARDED_RUN;
+    args.threads = 2;
+    args.efSearch = 100;
+    args.hits = 10;
+    return args;
+  }
+
+  private static SearchShardedHnswDenseVectors.Args vectorArgs(Path topics) {
+    SearchShardedHnswDenseVectors.Args args = baseArgs();
+    args.topics = new String[] {topics.toString()};
+    args.topicReader = "JsonIntVector";
+    return args;
+  }
+
+  // Generates distinct queries by rotating the sample query vector. Query ids are in descending order in the file.
+  private static Path writeVectorTopics(int n) throws Exception {
+    ObjectMapper mapper = new ObjectMapper();
+    List<Float> vector = new ArrayList<>();
+    mapper.readTree(Paths.get("src/test/resources/sample_topics/arctic.jsonl").toFile())
+        .get("vector").forEach(value -> vector.add(value.floatValue()));
+
+    List<String> lines = new ArrayList<>();
+    for (int i = n; i > 0; i--) {
+      lines.add(String.format("{\"qid\": %d, \"vector\": %s}", i, mapper.writeValueAsString(vector)));
+      Collections.rotate(vector, 7);
+    }
+    return Files.write(Paths.get(TOPICS), lines);
+  }
+
+  // Each shard run must be identical to searching that shard on its own, and the final run must be their concatenation.
+  private static void assertMatchesIndependentShardSearches(SearchShardedHnswDenseVectors.Args args) throws Exception {
+    StringBuilder concatenated = new StringBuilder();
+    for (int i = 0; i < SHARDS.length; i++) {
+      SearchHnswDenseVectors.Args shardArgs = new SearchHnswDenseVectors.Args();
+      shardArgs.index = SHARDS[i];
+      shardArgs.topics = args.topics;
+      shardArgs.topicReader = args.topicReader;
+      shardArgs.encoder = args.encoder;
+      shardArgs.threads = args.threads;
+      shardArgs.efSearch = args.efSearch;
+      shardArgs.hits = args.hits;
+      shardArgs.format = args.format;
+      shardArgs.output = INDEPENDENT_RUN;
+      try (SearchHnswDenseVectors<?> searcher = new SearchHnswDenseVectors<>(shardArgs)) {
+        searcher.run();
+      }
+
+      String expected = Files.readString(Paths.get(INDEPENDENT_RUN));
+      assertTrue(expected.length() > 0);
+      assertEquals(expected, Files.readString(Paths.get(args.output + ".shard0" + i)));
+      concatenated.append(expected);
+    }
+    assertEquals(concatenated.toString(), Files.readString(Paths.get(args.output)));
   }
 
   private static void assertRunFileExistsAndNonEmpty(String runfile) {

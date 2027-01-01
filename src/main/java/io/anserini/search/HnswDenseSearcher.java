@@ -92,36 +92,39 @@ public class HnswDenseSearcher<K extends Comparable<K>> extends BaseSearcher<K> 
 
     setIndexSearcher(new IndexSearcher(this.reader));
 
-    try {
-      this.generator = (VectorQueryGenerator) Class
-          .forName(String.format("io.anserini.search.query.%s", args.queryGenerator))
-          .getConstructor().newInstance();
-    } catch (Exception e) {
-      throw new IllegalArgumentException(String.format("Unable to load QueryGenerator \"%s\".", args.queryGenerator));
-    }
-
-    if (args.encoder != null) {
-      try {
-        // If Encoder is part of the name, strip ".Encoder" suffix to normalize the name
-        // This supports both implementations based on a large amount of older code: we can use both.
-        String encoderName = args.encoder.endsWith("Encoder") ?
-            args.encoder.substring(0, args.encoder.length() - "Encoder".length()) :
-            args.encoder;
-
-        encoder = (DenseEncoder) Class
-            .forName(String.format("io.anserini.encoder.dense.%sEncoder", encoderName))
-            .getConstructor().newInstance();
-      } catch (Exception e) {
-        throw new IllegalArgumentException(String.format("Unable to load Encoder \"%s\".", args.encoder));
-      }
-    } else {
-      encoder = null;
-    }
+    this.generator = loadQueryGenerator(args.queryGenerator);
+    this.encoder = args.encoder != null ? loadEncoder(args.encoder) : null;
 
     // Trigger the log message during setup, preventing it from interrupting the tqdm progress bar in Pyserini.
     // Link to the issue: https://github.com/castorini/pyserini/issues/2097#issuecomment-2952431298
     @SuppressWarnings("unused")
     KnnFloatVectorQuery dummyInstance = new KnnFloatVectorQuery(Constants.VECTOR, new float[0], ((Args) args).efSearch);
+  }
+
+  static VectorQueryGenerator loadQueryGenerator(String queryGenerator) {
+    try {
+      return (VectorQueryGenerator) Class
+          .forName(String.format("io.anserini.search.query.%s", queryGenerator))
+          .getConstructor().newInstance();
+    } catch (Exception e) {
+      throw new IllegalArgumentException(String.format("Unable to load QueryGenerator \"%s\".", queryGenerator));
+    }
+  }
+
+  static DenseEncoder loadEncoder(String encoder) {
+    try {
+      // If Encoder is part of the name, strip ".Encoder" suffix to normalize the name
+      // This supports both implementations based on a large amount of older code: we can use both.
+      String encoderName = encoder.endsWith("Encoder") ?
+          encoder.substring(0, encoder.length() - "Encoder".length()) :
+          encoder;
+
+      return (DenseEncoder) Class
+          .forName(String.format("io.anserini.encoder.dense.%sEncoder", encoderName))
+          .getConstructor().newInstance();
+    } catch (Exception e) {
+      throw new IllegalArgumentException(String.format("Unable to load Encoder \"%s\".", encoder));
+    }
   }
 
   /**
