@@ -95,12 +95,14 @@ public class RocchioReranker<T> implements Reranker<T> {
     // Compute q_original:
     FeatureVector queryVector = FeatureVector.fromTerms(AnalyzerUtils.analyze(analyzer, context.getQueryText())).scaleToUnitL2Norm();
 
+    boolean useRf = (context.getSearchArgs().rf_qrels != null);
+
     // Compute mean(top k relevant document vectors):
     FeatureVector meanRelevantDocumentVector;
     boolean relevantFlag;
     try {
       relevantFlag = true;
-      meanRelevantDocumentVector = computeMeanOfDocumentVectors(docs, reader, context.getSearchArgs().searchTweets, topFbTerms, topFbDocs, relevantFlag);
+      meanRelevantDocumentVector = computeMeanOfDocumentVectors(docs, reader, context.getSearchArgs().searchTweets, topFbTerms, topFbDocs, relevantFlag, useRf);
     } catch (IOException e) {
       // If we run into any issues, just return the original results - as if we never performed feedback.
       e.printStackTrace();
@@ -112,7 +114,7 @@ public class RocchioReranker<T> implements Reranker<T> {
     if (useNegative != false) {
       try {
         relevantFlag = false;
-        meanNonRelevantDocumentVector = computeMeanOfDocumentVectors(docs, reader, context.getSearchArgs().searchTweets, bottomFbTerms, bottomFbDocs, relevantFlag);
+        meanNonRelevantDocumentVector = computeMeanOfDocumentVectors(docs, reader, context.getSearchArgs().searchTweets, bottomFbTerms, bottomFbDocs, relevantFlag, useRf);
       } catch (IOException e) {
         // If we run into any issues, just return the original results - as if we never performed feedback.
         e.printStackTrace();
@@ -165,23 +167,35 @@ public class RocchioReranker<T> implements Reranker<T> {
     return ScoredDocs.fromTopDocs(results, searcher);
   }
 
-  private FeatureVector computeMeanOfDocumentVectors(ScoredDocs docs, IndexReader reader, boolean tweetsearch, int fbTerms, int fbDocs, boolean relevantFlag) throws IOException, NullPointerException {
+  // With pseudo-relevance feedback, docs is a ranked list: take the top (or bottom) fbDocs. With -rf.qrels, docs holds
+  // every judged document for the query in no particular order, with the relevance grade as the score: select by grade
+  // and use all of them, as RM3, BM25PRF, and axiomatic feedback do.
+  private List<Integer> selectFeedbackDocids(ScoredDocs docs, int fbDocs, boolean relevantFlag, boolean useRf) {
+    List<Integer> docids = new ArrayList<>();
+    if (useRf) {
+      for (int i = 0; i < docs.lucene_docids.length; i++) {
+        if ((docs.scores[i] > 0) == relevantFlag) {
+          docids.add(docs.lucene_docids[i]);
+        }
+      }
+    } else {
+      int numdocs = Math.min(fbDocs, docs.lucene_docids.length);
+      for (int i = 0; i < numdocs; i++) {
+        docids.add(docs.lucene_docids[relevantFlag ? i : docs.lucene_docids.length - i - 1]);
+      }
+    }
+    return docids;
+  }
+
+  private FeatureVector computeMeanOfDocumentVectors(ScoredDocs docs, IndexReader reader, boolean tweetsearch, int fbTerms, int fbDocs, boolean relevantFlag, boolean useRf) throws IOException, NullPointerException {
     FeatureVector f = new FeatureVector();
 
     Set<String> vocab = new HashSet<>();
-    int numdocs;
     FeatureVector docVector;
-    numdocs = docs.lucene_documents.length < fbDocs ? docs.lucene_documents.length : fbDocs;
 
     List<FeatureVector> docvectors = new ArrayList<>();
     StoredFields storedFields = reader.storedFields();
-    for (int i = 0; i < numdocs; i++) {
-      int docid;
-      if (relevantFlag) {
-        docid = docs.lucene_docids[i];
-      } else {
-        docid = docs.lucene_docids[docs.lucene_docids.length - i - 1];
-      }
+    for (int docid : selectFeedbackDocids(docs, fbDocs, relevantFlag, useRf)) {
       Terms terms = reader.termVectors().get(docid, field);
       if (terms != null) {
         docVector = createDocumentVector(terms, reader, tweetsearch);
