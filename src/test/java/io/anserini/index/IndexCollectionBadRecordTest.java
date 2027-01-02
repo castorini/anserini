@@ -22,6 +22,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.zip.GZIPOutputStream;
 
 import org.apache.lucene.index.DirectoryReader;
@@ -83,6 +84,20 @@ public class IndexCollectionBadRecordTest extends StdOutStdErrRedirectableLucene
     assertTrue(indexer.counters.indexed.get() > 0);
   }
 
+  @Test
+  public void closedWriterStopsTheFileAtTheFirstDocument() throws Exception {
+    Path input = createTempDir("input");
+    Files.write(input.resolve("docs.jsonl"), Arrays.asList(GOOD_1, GOOD_2, GOOD_3), StandardCharsets.UTF_8);
+    IndexCollection indexer = create("JsonCollection", input, createTempDir("index"));
+
+    // A writer that is no longer usable is not a problem with any one document.
+    indexer.writer.close();
+    indexer.processSegments(indexer.collection.getSegmentPaths(), new AtomicInteger());
+
+    assertEquals(1, indexer.counters.errors.get());
+    assertEquals(0, indexer.counters.indexed.get());
+  }
+
   private void assertIndexed(String collection, int documents, int errors, String... lines) throws Exception {
     Path input = createTempDir("input");
     Files.write(input.resolve("docs.jsonl"), Arrays.asList(lines), StandardCharsets.UTF_8);
@@ -98,11 +113,15 @@ public class IndexCollectionBadRecordTest extends StdOutStdErrRedirectableLucene
   }
 
   private IndexCollection index(String collection, Path input, Path index) throws Exception {
+    IndexCollection indexer = create(collection, input, index);
+    indexer.run();
+    return indexer;
+  }
+
+  private IndexCollection create(String collection, Path input, Path index) throws Exception {
     IndexCollection.Args args = new IndexCollection.Args();
     new CmdLineParser(args).parseArgument("-collection", collection, "-input", input.toString(),
         "-index", index.toString(), "-generator", "DefaultLuceneDocumentGenerator", "-threads", "1");
-    IndexCollection indexer = new IndexCollection(args);
-    indexer.run();
-    return indexer;
+    return new IndexCollection(args);
   }
 }
