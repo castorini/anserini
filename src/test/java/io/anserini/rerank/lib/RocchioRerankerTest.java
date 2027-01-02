@@ -66,6 +66,11 @@ public class RocchioRerankerTest extends LuceneTestCase {
 
   private static Map<String, Float> expand(Map<String, Integer> judgments, int topFbDocs, boolean useNegative)
       throws IOException {
+    return expand(judgments, true, topFbDocs, 10, useNegative);
+  }
+
+  private static Map<String, Float> expand(Map<String, Integer> judgments, boolean useRf, int topFbDocs,
+      int bottomFbDocs, boolean useNegative) throws IOException {
     try (Directory directory = newDirectory(); Analyzer analyzer = new WhitespaceAnalyzer()) {
       try (IndexWriter writer = new IndexWriter(directory, new IndexWriterConfig(analyzer))) {
         addDocument(writer, "relevant1", "good shared");
@@ -79,11 +84,11 @@ public class RocchioRerankerTest extends LuceneTestCase {
 
       try (IndexReader reader = DirectoryReader.open(directory)) {
         SearchCollection.Args args = new SearchCollection.Args();
-        args.rf_qrels = "unused";
+        args.rf_qrels = useRf ? "unused" : null;
 
         RerankerContext<String> context = new RerankerContext<>(new IndexSearcher(reader), "1",
             MatchAllDocsQuery.INSTANCE, null, "query", List.of("query"), null, args);
-        new RocchioReranker<String>(analyzer, null, Constants.CONTENTS, 10, topFbDocs, 10, 10,
+        new RocchioReranker<String>(analyzer, null, Constants.CONTENTS, 10, topFbDocs, 10, bottomFbDocs,
             1.0f, BETA, useNegative ? GAMMA : 0.0f, false, useNegative)
             .rerank(ScoredDocs.fromQrels(judgments, reader), context);
 
@@ -129,6 +134,23 @@ public class RocchioRerankerTest extends LuceneTestCase {
     // "good" occurs only in the relevant document, so negative feedback must not lower its weight.
     assertEquals(BETA * ONE_OVER_SQRT_TWO, terms.get("good"), 1e-6f);
     assertEquals((BETA - GAMMA) * ONE_OVER_SQRT_TWO, terms.get("shared"), 1e-6f);
+    assertFalse(terms.containsKey("junk"));
+  }
+
+  @Test
+  public void testPseudoRelevanceFeedbackUsesBothEndsOfTheRankedList() throws IOException {
+    // Without -rf.qrels the documents are a ranked list and the scores are not used to select them.
+    Map<String, Integer> ranked = new LinkedHashMap<>();
+    ranked.put("relevant1", 3);
+    ranked.put("relevant2", 2);
+    ranked.put("nonrelevant", 1);
+
+    Map<String, Float> terms = expand(ranked, false, 1, 1, true);
+
+    // Top document is positive feedback, bottom document is negative feedback, the middle one is ignored.
+    assertEquals(BETA * ONE_OVER_SQRT_TWO, terms.get("good"), 1e-6f);
+    assertEquals((BETA - GAMMA) * ONE_OVER_SQRT_TWO, terms.get("shared"), 1e-6f);
+    assertFalse(terms.containsKey("fine"));
     assertFalse(terms.containsKey("junk"));
   }
 }
